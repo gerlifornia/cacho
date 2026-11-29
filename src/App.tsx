@@ -8,6 +8,7 @@ import { Instagram, MessageCircle, Flame, X, ChevronLeft, ChevronRight, Globe, A
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import YouTube from 'react-youtube';
 import { latestPortfolio, latestPortfolioRows } from './latestPortfolio';
+import { getStudioCopy, HybridProduction, StudioHero, StudioManifesto, StudioReveal } from './StudioV2';
 
 const CLARIN_LOGO_SRC = 'https://upload.wikimedia.org/wikipedia/commons/7/73/Clar%C3%ADn_logo.svg';
 const INFOBAE_LOGO_SRC = 'https://upload.wikimedia.org/wikipedia/commons/2/22/Infobae_logo.svg';
@@ -92,7 +93,7 @@ const SITE_COPY: Record<Language, SiteCopy> = {
     },
     seo: {
       title: 'CACHO.Ai | Productora creativa de videos con IA en Latinoamérica',
-      description: 'CACHO.Ai es una productora creativa latinoamericana especializada en comerciales, cine, videos institucionales y contenido UGC con inteligencia artificial.',
+      description: 'CACHO.Ai es una productora creativa latinoamericana de comerciales, cine, videos institucionales y UGC con IA, rodaje real y postproducción híbrida.',
       locale: 'es_AR',
     },
   },
@@ -120,7 +121,7 @@ const SITE_COPY: Record<Language, SiteCopy> = {
     },
     seo: {
       title: 'CACHO.Ai | AI Video Production Company in Latin America',
-      description: 'CACHO.Ai is a Latin American creative production company making AI-powered commercials, films, corporate videos and UGC content.',
+      description: 'CACHO.Ai is a Latin American creative production company making commercials, films, corporate videos and UGC with AI, live action and hybrid post-production.',
       locale: 'en_US',
     },
   },
@@ -1326,7 +1327,7 @@ const PortfolioVideoCard = React.memo(function PortfolioVideoCard({
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.55, delay: (position % 4) * 0.05 }}
       aria-label={`${galleryCopy.openVideo}: ${title}`}
-      className={`group relative block w-full touch-manipulation cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-zinc-950 outline-none transition-[border-color,transform] duration-500 hover:border-[#F27D26]/70 focus-visible:border-[#F27D26] focus-visible:ring-2 focus-visible:ring-[#F27D26]/60 sm:rounded-3xl ${
+      className={`v2-card group relative block w-full touch-manipulation cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-zinc-950 outline-none transition-[border-color,transform] duration-500 hover:border-[#B6F916]/70 focus-visible:border-[#B6F916] focus-visible:ring-2 focus-visible:ring-[#B6F916]/60 sm:rounded-2xl ${
         video.isShort ? 'aspect-[9/16]' : 'aspect-video'
       } ${isFeatured ? 'lg:col-span-2' : ''}`}
       onClick={(event) => {
@@ -1405,8 +1406,8 @@ const PortfolioVideoCard = React.memo(function PortfolioVideoCard({
       )}
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-3 sm:p-5 lg:p-6">
-        <div className="mb-2 flex items-center gap-2 text-[8px] font-black uppercase tracking-[0.2em] text-[#F27D26] drop-shadow-[0_2px_5px_rgba(0,0,0,1)] sm:text-[10px]">
-          <span className="h-px w-5 bg-[#F27D26] sm:w-7" />
+        <div className="mb-2 flex items-center gap-2 text-[8px] font-black uppercase tracking-[0.2em] text-[#B6F916] drop-shadow-[0_2px_5px_rgba(0,0,0,1)] sm:text-[10px]">
+          <span className="h-px w-5 bg-[#B6F916] sm:w-7" />
           {String(position + 1).padStart(2, '0')}
         </div>
         <h3
@@ -1505,25 +1506,26 @@ function VideoLandingPage({
   }, [canonicalUrl, currentLang, description, title, video.id]);
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white font-sans">
+    <div className="v2-site min-h-screen font-sans">
       <header className="border-b border-white/10 px-6 py-5 sm:px-10">
-        <div className="mx-auto flex max-w-6xl items-center justify-between">
-          <a href="/" className="text-xl font-black uppercase tracking-tight sm:text-2xl">
-            CACHO<span className="text-[#F27D26]">.Ai</span>
+        <div className="v2-shell flex items-center justify-between">
+          <a href="/" className="v2-brand">
+            <span className="v2-logo" aria-hidden="true">C.</span>
+            <span className="v2-brand-name">cacho<b>.ai</b></span>
           </a>
-          <a href="/" className="text-[10px] font-black uppercase tracking-[0.18em] text-white/60 hover:text-[#F27D26]">
+          <a href="/" className="text-[10px] font-black uppercase tracking-[0.18em] text-white/60 hover:text-[#B6F916]">
             Portfolio
           </a>
         </div>
       </header>
-      <main className="mx-auto max-w-5xl px-5 pb-20 pt-10 sm:px-8 sm:pt-16">
+      <main className="mx-auto max-w-[1500px] px-5 pb-20 pt-10 sm:px-8 sm:pt-16">
         <nav aria-label="Breadcrumb" className="mb-8 text-[10px] font-black uppercase tracking-[0.18em] text-white/45">
-          <a href="/" className="hover:text-[#F27D26]">CACHO.Ai</a>
-          <span className="mx-2 text-[#F27D26]">/</span>
+          <a href="/" className="hover:text-[#B6F916]">CACHO.Ai</a>
+          <span className="mx-2 text-[#B6F916]">/</span>
           Portfolio audiovisual
         </nav>
         <article itemScope itemType="https://schema.org/VideoObject">
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#F27D26]">Pieza audiovisual · CACHO.Ai</p>
+          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#B6F916]">Pieza audiovisual · CACHO.Ai</p>
           <h1 itemProp="name" className="mt-4 max-w-4xl text-4xl font-black uppercase leading-[0.9] tracking-[-0.05em] sm:text-6xl lg:text-7xl">
             {title}
           </h1>
@@ -1545,13 +1547,13 @@ function VideoLandingPage({
             />
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-white/55">
-            {video.isSpecAd && <span className="rounded-full border border-[#F27D26]/60 px-3 py-1 font-bold uppercase tracking-[0.12em] text-[#F27D26]">Spec ad</span>}
+            {video.isSpecAd && <span className="rounded-full border border-[#B6F916]/60 px-3 py-1 font-bold uppercase tracking-[0.12em] text-[#B6F916]">Spec ad</span>}
             {video.isFan34Spec && <span>Spec ad para la agencia Fan#34</span>}
             {video.isFan34Work && <span>Trabajo para la agencia Fan#34</span>}
             {video.id === 'oomjGUHKFlY' && <span>{CREATIVE_HUB_CREDIT[currentLang]}</span>}
           </div>
         </article>
-        <a href="/" className="mt-12 inline-flex text-xs font-black uppercase tracking-[0.18em] text-[#F27D26] hover:text-white">
+        <a href="/" className="mt-12 inline-flex text-xs font-black uppercase tracking-[0.18em] text-[#B6F916] hover:text-white">
           ← Volver al portfolio
         </a>
       </main>
@@ -1578,6 +1580,7 @@ export default function App() {
 
   const t = TRANSLATIONS[currentLang];
   const siteCopy = SITE_COPY[currentLang];
+  const studioCopy = getStudioCopy(currentLang);
   const aboutCopy = ABOUT_COPY[currentLang];
   const aboutStory = ABOUT_STORY_COPY[currentLang];
   const aboutManifesto = ABOUT_MANIFESTO_COPY[currentLang];
@@ -1585,6 +1588,15 @@ export default function App() {
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
   const [showWhatsApp, setShowWhatsApp] = useState(true);
   const langMenuRef = useRef<HTMLDivElement>(null);
+  const pendingSection = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (activeTab === 'trabajos' && pendingSection.current) {
+      const section = pendingSection.current;
+      pendingSection.current = null;
+      document.getElementById(section)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [activeTab]);
 
   // Close language menu when clicking outside
   useEffect(() => {
@@ -1673,9 +1685,19 @@ export default function App() {
   }, []);
 
   const handleTabChange = useCallback((tab: 'trabajos' | 'nosotros') => {
+    pendingSection.current = null;
     setActiveTab(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+
+  const goToPortfolioSection = useCallback((section: string) => {
+    if (activeTab === 'trabajos') {
+      document.getElementById(section)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      pendingSection.current = section;
+      setActiveTab('trabajos');
+    }
+  }, [activeTab]);
 
   const openVideo = useCallback((index: number) => {
     setActiveIndex(index);
@@ -1728,7 +1750,7 @@ export default function App() {
   const faq = FAQ_COPY[currentLang] || FAQ_COPY.es!;
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white font-sans selection:bg-[#F27D26] selection:text-white relative">
+    <div className="v2-site min-h-screen font-sans selection:bg-[#B6F916] selection:text-black relative">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -1747,192 +1769,67 @@ export default function App() {
         }}
       />
       {/* Header Semántico */}
-      <header className="fixed top-0 z-40 w-full bg-gradient-to-b from-black/90 to-transparent py-4 backdrop-blur-md sm:py-6">
-        <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6">
-          {/* Logo y Selector de Idioma */}
-          <div className="relative w-[88px] sm:w-[116px]">
-            <motion.button
-              type="button"
-              aria-label="CACHO.Ai"
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="flex w-full shrink-0 cursor-pointer items-center justify-center gap-1.5 sm:gap-2"
-              onClick={() => handleTabChange('trabajos')}
-            >
-              <span className="whitespace-nowrap text-lg font-black uppercase leading-none tracking-tighter sm:text-2xl">
-                CACHO<span className="text-[#F27D26]">.Ai</span>
-              </span>
-            </motion.button>
-
-            {/* Language Selector (Absolute positioned below logo) */}
-            <div className="absolute top-full start-0 mt-1" ref={langMenuRef}>
-              <button 
-                onClick={() => setIsLangMenuOpen(!isLangMenuOpen)}
-                className="flex items-center gap-1 text-[10px] sm:text-xs text-white/50 hover:text-white transition-colors uppercase font-semibold tracking-wider"
-              >
-                <Globe className="w-3 h-3" />
-                {currentLang.toUpperCase()}
+      <header className="v2-header">
+        <div className="v2-shell v2-header-inner">
+          <button type="button" className="v2-brand" aria-label="CACHO.Ai" onClick={() => handleTabChange('trabajos')}>
+            <span className="v2-logo" aria-hidden="true">C.</span>
+            <span className="v2-brand-name">cacho<b>.ai</b></span>
+          </button>
+          <nav className="v2-nav-menu" aria-label={t.nav.trabajos}>
+            <button type="button" onClick={() => goToPortfolioSection('portfolio')} aria-current={activeTab === 'trabajos' ? 'page' : undefined}>{t.nav.trabajos}</button>
+            <button type="button" onClick={() => goToPortfolioSection('produccion')}>{studioCopy.production}</button>
+            <button type="button" onClick={() => handleTabChange('nosotros')} aria-current={activeTab === 'nosotros' ? 'page' : undefined}>{t.nav.nosotros}</button>
+          </nav>
+          <div className="v2-nav-end">
+            <div className="relative" ref={langMenuRef}>
+              <button type="button" onClick={() => setIsLangMenuOpen(!isLangMenuOpen)} className="v2-language-button" aria-expanded={isLangMenuOpen} aria-label={LANGUAGES.find(lang => lang.code === currentLang)?.name}>
+                <Globe className="w-4 h-4" /> {currentLang.toUpperCase()}
               </button>
-              
               <AnimatePresence>
                 {isLangMenuOpen && (
-                  <motion.div 
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    className="absolute top-full start-0 mt-2 bg-zinc-900 border border-white/10 rounded-xl overflow-hidden shadow-xl min-w-[160px] z-50"
-                  >
-                    {LANGUAGES.map((lang) => (
-                      <button
-                        key={lang.code}
-                        onClick={() => handleLanguageChange(lang.code)}
-                        className={`w-full text-start px-4 py-2 text-xs sm:text-sm hover:bg-white/10 transition-colors flex items-center gap-2 ${currentLang === lang.code ? 'text-[#F27D26]' : 'text-white'}`}
-                      >
-                        <span>{lang.flag}</span>
-                        {lang.name}
+                  <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="absolute top-full end-0 mt-3 bg-zinc-900 border border-white/15 rounded-xl overflow-hidden shadow-xl min-w-[160px] z-50">
+                    {LANGUAGES.map(lang => (
+                      <button type="button" key={lang.code} onClick={() => handleLanguageChange(lang.code)}
+                        className={`w-full text-start px-4 py-2.5 text-sm hover:bg-white/10 transition-colors flex items-center gap-2 ${currentLang === lang.code ? 'text-[#B6F916]' : 'text-white'}`}>
+                        <span>{lang.flag}</span>{lang.name}
                       </button>
                     ))}
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
+            <a href="#contacto" className="v2-nav-contact">{t.nav.contacto}<ArrowUpRight size={17} /></a>
           </div>
-
-          <motion.nav 
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="flex items-center gap-3 sm:gap-6"
-          >
-            <button 
-              onClick={() => handleTabChange('trabajos')}
-              className={`text-[10px] sm:text-sm font-semibold uppercase tracking-widest transition-colors ${activeTab === 'trabajos' ? 'text-[#F27D26]' : 'text-white/70 hover:text-white'}`}
-            >
-              {t.nav.trabajos}
-            </button>
-            <button 
-              onClick={() => handleTabChange('nosotros')}
-              className={`text-[10px] sm:text-sm font-semibold uppercase tracking-widest transition-colors ${activeTab === 'nosotros' ? 'text-[#F27D26]' : 'text-white/70 hover:text-white'}`}
-            >
-              {t.nav.nosotros}
-            </button>
-            <a 
-              href="#contacto"
-              className="text-[10px] sm:text-sm font-semibold uppercase tracking-widest text-white/70 hover:text-white transition-colors"
-            >
-              {t.nav.contacto}
-            </a>
-          </motion.nav>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto pb-24 w-full">
+      <main className="v2-shell pb-16 sm:pb-24 pt-3 sm:pt-5">
         {activeTab === 'trabajos' ? (
           <>
-            {/* Hero Section */}
-            <section className="pt-32 sm:pt-40 pb-12 sm:pb-20 px-6 text-start relative overflow-visible">
-              <img
-                src={HEADER_SEAL_SRC}
-                alt="Cacho.ai Film Production"
-                className="pointer-events-none absolute start-6 top-[3.35rem] z-20 w-12 object-contain opacity-95 sm:top-[4.25rem] sm:w-20"
-              />
-
-              {/* Logo de Fondo (Placeholder - User should replace src) */}
-              <div className="pointer-events-none absolute -right-8 top-[18%] z-0 h-[300px] w-[300px] opacity-15 sm:-right-12 sm:top-[58%] sm:h-[620px] sm:w-[620px] sm:-translate-y-1/2 sm:opacity-20 lg:-right-24 lg:top-[66%] lg:h-[780px] lg:w-[780px] xl:-right-56 xl:top-[70%] xl:h-[900px] xl:w-[900px] xl:opacity-25">
-                 {/* Reemplazar este src con la URL del logo real */}
-                 <img 
-                    src="/logo-cacho.png" 
-                    alt="Cacho.ai Logo Background" 
-                    className="w-full h-full object-contain mix-blend-screen"
-                 />
+            <StudioHero hero={siteCopy.hero} copy={studioCopy} onWork={() => goToPortfolioSection('portfolio')} onProduction={() => goToPortfolioSection('produccion')} />
+            <section className="v2-press">
+              <div className="v2-press-message">
+                <p>{siteCopy.press.eyebrow}</p>
+                <p>{siteCopy.press.headline}</p>
               </div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                className="max-w-3xl relative z-10"
-              >
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-white/70 sm:text-xs">
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#F27D26] shadow-[0_0_14px_rgba(242,125,38,0.9)]" />
-                  {siteCopy.hero.eyebrow}
-                </div>
-
-                <h1 className="mt-5 max-w-3xl text-5xl font-black uppercase leading-[0.86] tracking-tighter sm:text-6xl lg:text-7xl">
-                  {siteCopy.hero.title1}<br/>
-                  <span className="text-[#F27D26]">{siteCopy.hero.title2}</span><br/>
-                  {siteCopy.hero.title3}
-                  {siteCopy.hero.aiLabel && <> <span className="text-[#F27D26]">{siteCopy.hero.aiLabel}</span></>}
-                </h1>
-
-                <div className="mt-7 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-                  <div className="inline-flex -rotate-2 items-center gap-2.5 rounded-full border-2 border-[#F27D26] bg-[#F27D26]/10 px-5 py-3 text-sm font-black uppercase tracking-[0.11em] text-[#F27D26] shadow-[0_0_30px_rgba(242,125,38,0.12)] sm:text-base">
-                    <Flame className="h-5 w-5 fill-current" />
-                    {siteCopy.hero.badge}
-                  </div>
-                  <p className="max-w-lg border-s-2 border-white/15 ps-4 text-sm font-medium leading-relaxed text-white/75 sm:text-base">
-                    {siteCopy.hero.subtitle}
-                  </p>
-                </div>
-
-              </motion.div>
-
-              <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.35 }}
-                  className="relative z-20 mx-1 mt-8 block w-[calc(100%-0.5rem)] max-w-xl rotate-2 overflow-hidden rounded-3xl border-2 border-black bg-[#F27D26] p-4 text-black shadow-[0_22px_70px_rgba(0,0,0,0.55)] sm:mx-0 sm:w-full sm:p-5 xl:absolute xl:right-6 xl:top-20 xl:mt-0 xl:w-[400px] xl:max-w-none"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-black/65">
-                      {siteCopy.press.eyebrow}
-                    </span>
-                    <span className="h-px flex-1 bg-black/25" />
-                    <span className="h-2 w-2 rounded-full bg-black" />
-                  </div>
-
-                  <p className="mt-4 text-lg font-black uppercase leading-[0.96] tracking-[-0.035em] text-black sm:text-xl">
-                    {siteCopy.press.headline}
-                  </p>
-
-                  <div className="mt-5 grid grid-cols-2 gap-2.5">
-                    <a
-                      href="https://www.clarin.com/zonales/cacho-primer-influencer-argentino-masivo-creado-ia_0_P5rpeasv5j.html"
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={siteCopy.press.clarinAria}
-                      className="group/media flex min-h-14 items-center justify-between gap-2 rounded-xl border border-black/25 bg-black/[0.06] px-3 py-3 transition-colors hover:bg-black/[0.13]"
-                    >
-                      <img
-                        src={CLARIN_LOGO_SRC}
-                        alt="Clarín"
-                        className="h-6 w-auto max-w-[100px] object-contain brightness-0"
-                      />
-                      <ArrowUpRight className="h-4 w-4 shrink-0 text-black transition-transform group-hover/media:translate-x-0.5 group-hover/media:-translate-y-0.5" />
-                    </a>
-
-                    <a
-                      href="https://www.infobae.com/tendencias/2026/07/31/el-fenomeno-detras-de-cacho-el-influencer-creado-con-inteligencia-artificial-que-paso-de-un-hobby-a-trabajar-con-grandes-marcas/"
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={siteCopy.press.infobaeAria}
-                      className="group/media flex min-h-14 items-center justify-between gap-2 rounded-xl border border-black/25 bg-black/[0.06] px-3 py-3 transition-colors hover:bg-black/[0.13]"
-                    >
-                      <img
-                        src={INFOBAE_LOGO_SRC}
-                        alt="Infobae"
-                        className="h-6 w-auto max-w-[100px] object-contain brightness-0"
-                      />
-                      <ArrowUpRight className="h-4 w-4 shrink-0 text-black transition-transform group-hover/media:translate-x-0.5 group-hover/media:-translate-y-0.5" />
-                    </a>
-                  </div>
-              </motion.div>
+              <div className="v2-press-links">
+                <a href="https://www.clarin.com/zonales/cacho-primer-influencer-argentino-masivo-creado-ia_0_P5rpeasv5j.html" target="_blank" rel="noreferrer" aria-label={siteCopy.press.clarinAria}>
+                  <img src={CLARIN_LOGO_SRC} alt="Clarín" /><ArrowUpRight size={17} />
+                </a>
+                <a href="https://www.infobae.com/tendencias/2026/07/31/el-fenomeno-detras-de-cacho-el-influencer-creado-con-inteligencia-artificial-que-paso-de-un-hobby-a-trabajar-con-grandes-marcas/" target="_blank" rel="noreferrer" aria-label={siteCopy.press.infobaeAria}>
+                  <img src={INFOBAE_LOGO_SRC} alt="Infobae" /><ArrowUpRight size={17} />
+                </a>
+              </div>
             </section>
-
+            <StudioManifesto copy={studioCopy} badge={siteCopy.hero.badge} />
             {/* Portfolio Feed - Galería cinematográfica curada */}
-            <section className="relative z-10 px-4 sm:px-6">
+            <section id="portfolio" className="v2-gallery relative z-10" aria-labelledby="portfolio-heading">
+              <StudioReveal className="v2-gallery-header">
+                <h2 id="portfolio-heading">{studioCopy.portfolioTitle}<span className="text-[#B6F916]">.</span></h2>
+                <p>{studioCopy.portfolioText}</p>
+              </StudioReveal>
               <div className="mb-10 grid grid-cols-1 items-start gap-4 sm:mb-16 sm:gap-6 lg:grid-cols-2">
-                {latestFeaturedRows.map((row) => {
+                {latestFeaturedRows.map((row, rowIndex) => {
                   const cards = row.map(({ video, index }) => (
                     <PortfolioVideoCard
                       key={video.id}
@@ -1946,6 +1843,14 @@ export default function App() {
                       onOpen={openVideo}
                     />
                   ));
+                  if (rowIndex === 0) {
+                    return (
+                      <React.Fragment key={row[0].video.id}>
+                        {cards}
+                        <HybridProduction copy={studioCopy} onCase={() => openVideo(row[0].index)} />
+                      </React.Fragment>
+                    );
+                  }
                   return row.length === 3 ? (
                     <div key={row[0].video.id} className="grid grid-cols-1 items-start gap-4 sm:gap-6 lg:col-span-2 lg:grid-cols-3">
                       {cards}
@@ -2141,7 +2046,7 @@ export default function App() {
           <motion.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="relative mx-auto min-w-0 max-w-7xl overflow-x-clip px-4 pb-12 pt-24 sm:px-6 sm:pb-20 sm:pt-36"
+            className="v2-about relative mx-auto min-w-0 overflow-x-clip pb-12 sm:pb-20"
           >
             <div className="overflow-hidden rounded-[1.5rem] border border-black/20 bg-[#E9E6DF] text-black sm:rounded-[2.75rem]">
               <div className="grid min-w-0 lg:grid-cols-[1.06fr_0.94fr]">
@@ -2151,7 +2056,7 @@ export default function App() {
                       {aboutManifesto.heroEyebrow}
                     </span>
                     <span className="hidden h-px flex-1 bg-black/25 sm:block" />
-                    <span className="h-2 w-2 shrink-0 rounded-full bg-[#F27D26]" />
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-[#B6F916]" />
                   </div>
 
                   <div className="min-w-0 py-10 sm:py-14">
@@ -2160,7 +2065,7 @@ export default function App() {
                     </h1>
                   </div>
 
-                  <p className="max-w-3xl border-s-2 border-[#F27D26] ps-4 text-sm font-bold leading-relaxed text-black/70 sm:ps-5 sm:text-lg">
+                  <p className="max-w-3xl border-s-2 border-[#B6F916] ps-4 text-sm font-bold leading-relaxed text-black/70 sm:ps-5 sm:text-lg">
                     {aboutManifesto.heroText}
                   </p>
                 </div>
@@ -2175,7 +2080,7 @@ export default function App() {
                     className="absolute inset-0 h-full w-full object-cover opacity-90"
                   />
                   <div className="absolute inset-4 border border-white/35 sm:inset-6" />
-                  <div className="absolute bottom-6 start-6 max-w-[calc(100%-3rem)] rounded-full bg-[#F27D26] px-4 py-2 text-[9px] font-black uppercase tracking-[0.13em] text-black sm:bottom-8 sm:start-8 sm:text-xs sm:tracking-[0.16em]">
+                  <div className="absolute bottom-6 start-6 max-w-[calc(100%-3rem)] rounded-full bg-[#B6F916] px-4 py-2 text-[9px] font-black uppercase tracking-[0.13em] text-black sm:bottom-8 sm:start-8 sm:text-xs sm:tracking-[0.16em]">
                     {aboutStory.storyEyebrow}
                   </div>
                   <span className="absolute end-7 top-6 text-4xl font-black tracking-tighter text-white/85 sm:end-9 sm:top-8 sm:text-7xl">01</span>
@@ -2189,7 +2094,7 @@ export default function App() {
                   key={stat.value}
                   className={`min-h-32 p-5 sm:min-h-40 sm:p-6 ${index % 2 !== 0 ? 'border-s border-white/15' : ''} ${index > 1 ? 'border-t border-white/15 lg:border-t-0' : ''} ${index > 0 ? 'lg:border-s lg:border-white/15' : ''}`}
                 >
-                  <p className="text-2xl font-black uppercase tracking-[-0.05em] text-[#F27D26] sm:text-4xl">{stat.value}</p>
+                  <p className="text-2xl font-black uppercase tracking-[-0.05em] text-[#B6F916] sm:text-4xl">{stat.value}</p>
                   <p className="mt-3 max-w-[13rem] text-[9px] font-black uppercase leading-relaxed tracking-[0.14em] text-white/55 sm:text-[11px]">
                     {stat.label}
                   </p>
@@ -2199,7 +2104,7 @@ export default function App() {
 
             <div className="mt-16 grid gap-8 border-t border-white/15 pt-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16 lg:pt-12">
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#F27D26] sm:text-xs">{aboutStory.storyEyebrow}</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#B6F916] sm:text-xs">{aboutStory.storyEyebrow}</p>
                 <h2 className="mt-5 text-3xl font-black uppercase leading-[0.9] tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
                   {aboutStory.storyTitle}
                 </h2>
@@ -2210,14 +2115,14 @@ export default function App() {
                   href="https://www.infobae.com/tendencias/2026/07/31/el-fenomeno-detras-de-cacho-el-influencer-creado-con-inteligencia-artificial-que-paso-de-un-hobby-a-trabajar-con-grandes-marcas/"
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-6 inline-flex w-fit items-center gap-2 text-[10px] font-black uppercase tracking-[0.16em] text-[#F27D26] hover:text-white sm:text-xs"
+                  className="mt-6 inline-flex w-fit items-center gap-2 text-[10px] font-black uppercase tracking-[0.16em] text-[#B6F916] hover:text-white sm:text-xs"
                 >
                   {aboutStory.source} <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
             </div>
 
-            <div className="mt-16 overflow-hidden rounded-[1.5rem] border border-black bg-[#F27D26] text-black sm:rounded-[2.75rem]">
+            <div className="mt-16 overflow-hidden rounded-[1.5rem] border border-black bg-[#B6F916] text-black sm:rounded-[2.75rem]">
               <div className="grid min-w-0 lg:grid-cols-[0.9fr_1.1fr]">
                 <div className="flex min-w-0 flex-col justify-between border-b border-black/25 p-6 sm:min-h-[470px] sm:p-10 lg:border-b-0 lg:border-e lg:p-12">
                   <div className="flex items-center gap-3">
@@ -2264,7 +2169,7 @@ export default function App() {
                 </div>
               </div>
               <div className="flex flex-col justify-center border-t border-white/15 p-6 sm:p-10 lg:border-s lg:border-t-0 lg:p-12">
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#F27D26] sm:text-xs">{aboutStory.craftEyebrow}</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#B6F916] sm:text-xs">{aboutStory.craftEyebrow}</p>
                 <h2 className="mt-5 text-3xl font-black uppercase leading-[0.9] tracking-[-0.05em] sm:text-5xl">{aboutStory.craftTitle}</h2>
                 <p className="mt-6 text-sm font-medium leading-relaxed text-white/60 sm:text-lg">{aboutStory.craftText}</p>
               </div>
@@ -2283,7 +2188,7 @@ export default function App() {
                     className={`min-h-56 p-6 sm:p-8 lg:min-h-64 lg:p-10 ${index > 0 ? 'border-t border-black/20 sm:border-s sm:border-t-0' : ''}`}
                   >
                     <div className="mb-12 flex items-center gap-3">
-                      <span className="text-xs font-black tracking-[0.2em] text-[#F27D26]">{String(index + 1).padStart(2, '0')}</span>
+                      <span className="text-xs font-black tracking-[0.2em] text-[#435A04]">{String(index + 1).padStart(2, '0')}</span>
                       <span className="h-px flex-1 bg-black/20" />
                     </div>
                     <h3 className="text-xl font-black uppercase leading-tight sm:text-2xl">{pillar.title}</h3>
@@ -2295,7 +2200,7 @@ export default function App() {
 
             <div className="mt-8 flex flex-col gap-6 border-y border-white/15 py-7 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#F27D26]">{siteCopy.press.eyebrow}</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#B6F916]">{siteCopy.press.eyebrow}</p>
                 <p className="mt-2 text-sm font-bold text-white/60 sm:text-base">{aboutCopy.recognition}</p>
               </div>
               <div className="flex items-center gap-6 sm:gap-9">
@@ -2317,9 +2222,9 @@ export default function App() {
         )}
 
         {/* FAQ semántico: contenido útil para usuarios y motores de respuesta */}
-        <section id="preguntas-frecuentes" className="mx-auto mt-20 max-w-5xl px-6 sm:mt-28">
+        <section id="preguntas-frecuentes" className="mx-auto mt-20 max-w-6xl sm:mt-28">
           <div className="border-t border-white/15 pt-8 sm:pt-10">
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#F27D26]">CACHO.Ai / GEO + AEO</p>
+            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#B6F916]">CACHO.Ai / GEO + AEO</p>
             <h2 className="mt-3 max-w-3xl text-3xl font-black uppercase leading-[0.94] tracking-[-0.045em] sm:text-5xl">
               {faq.title}
             </h2>
@@ -2328,7 +2233,7 @@ export default function App() {
               {faq.items.map((item) => (
                 <details key={item.question} className="group px-5 py-5 sm:px-7">
                   <summary className="cursor-pointer list-none pr-8 text-sm font-bold text-white marker:hidden sm:text-base">
-                    <span className="relative after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 after:text-xl after:font-normal after:text-[#F27D26] after:content-['+'] group-open:after:content-['−']">
+                    <span className="relative after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 after:text-xl after:font-normal after:text-[#B6F916] after:content-['+'] group-open:after:content-['−']">
                       {item.question}
                     </span>
                   </summary>
@@ -2340,22 +2245,24 @@ export default function App() {
         </section>
 
         {/* Contact Section */}
-        <section id="contacto" className="mt-24 sm:mt-32 px-6">
+        <section id="contacto" className="mt-24 sm:mt-32">
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="bg-zinc-900/50 border border-white/10 rounded-3xl p-8 sm:p-12 max-w-2xl mx-auto text-center"
+            className="v2-contact"
           >
-            <h2 className="text-3xl sm:text-4xl font-bold mb-3 uppercase">{t.contact.title}</h2>
-            <p className="text-white/60 text-base sm:text-lg mb-8">{t.contact.subtitle}</p>
+            <div>
+              <h2>{t.contact.title}</h2>
+              <p>{t.contact.subtitle}</p>
+            </div>
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="v2-contact-actions">
               <a 
                 href="https://wa.me/message/JBNNVGX4UNKBH1"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-center gap-2 bg-[#25D366] text-white px-8 py-4 rounded-full font-bold hover:bg-[#1ebe5d] transition-colors w-full sm:w-auto"
+                className="v2-button v2-button-dark"
               >
                 <MessageCircle className="w-5 h-5" />
                 WhatsApp
@@ -2364,7 +2271,7 @@ export default function App() {
                 href="https://instagram.com/soycachoo"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-center gap-2 bg-transparent border border-white/20 text-white px-8 py-4 rounded-full font-bold hover:bg-white/5 transition-colors w-full sm:w-auto"
+                className="v2-button v2-button-outline"
               >
                 <Instagram className="w-5 h-5" />
                 @soycachoo

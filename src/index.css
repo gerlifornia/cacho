@@ -113,6 +113,7 @@ html[lang="zh"] .v2-hero-title, html[lang="hi"] .v2-hero-title, html[lang="bn"] 
 .v2-video-row { display: grid; gap: clamp(8px,1.35vw,24px); grid-template-columns: minmax(0,1fr); align-items: start; }
 .v2-video-row[data-columns="2"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .v2-video-row[data-columns="3"] { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.v2-video-row[data-columns="4"] { grid-template-columns: repeat(4,minmax(0,1fr)); }
 .v2-card { background: var(--studio-gradient-ink); }
 .v2-card:hover { border-color: var(--studio-lime); }
 .v2-card-odp { border-color: var(--studio-lime); box-shadow: 0 0 0 3px var(--studio-lime); }

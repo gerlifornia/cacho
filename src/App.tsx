@@ -1196,14 +1196,14 @@ const topWidescreen = ['LLIwEkrWP4s', '_16VPifqFgc']
   .map(findVideo)
   .filter((item): item is NonNullable<typeof item> => Boolean(item));
 const waveVideo = findVideo('oomjGUHKFlY');
-const verticalSpotlight = ['2tQwIZGvhPk', 'uuA2uO6F1n4', 'IMMDsV006bk']
+const verticalSpotlight = ['2tQwIZGvhPk', 'uuA2uO6F1n4', 'IMMDsV006bk', 'zgWuAf2bI7A']
   .map(findVideo)
   .filter((item): item is NonNullable<typeof item> => Boolean(item));
 const lostDayVideo = findVideo('IBh1BRPHbKo');
 const torbeCampanella = ['2Y8FpsZsIoo', 'U2EtsosufFI']
   .map(findVideo)
   .filter((item): item is NonNullable<typeof item> => Boolean(item));
-const fan34VerticalRow = ['_sQgV29AmKQ', '8jIrO55s1FM', 'tTIRyt2Fmas']
+const fan34VerticalRow = ['_sQgV29AmKQ', '8jIrO55s1FM', 'tTIRyt2Fmas', '-YkX1zSSMvQ']
   .map(findVideo)
   .filter((item): item is NonNullable<typeof item> => Boolean(item));
 const widescreenTail = [
@@ -1258,13 +1258,15 @@ function buildPortfolioRows(entries: typeof portfolioOrder) {
     let end = start + 1;
     while (end < entries.length && entries[end].video.isShort === isVertical) end++;
 
-    let preferThree = isVertical;
+    let preferThree = false;
     while (start < end) {
       const remaining = end - start;
-      const size = remaining <= 3 ? remaining : remaining === 4 ? 2 : preferThree ? 3 : 2;
+      const size = isVertical
+        ? Math.min(4, remaining)
+        : remaining <= 3 ? remaining : remaining === 4 ? 2 : preferThree ? 3 : 2;
       rows.push(entries.slice(start, start + size));
       start += size;
-      preferThree = isVertical || !preferThree;
+      preferThree = !preferThree;
     }
   }
   // If a format is ever represented by just one video, share its row with

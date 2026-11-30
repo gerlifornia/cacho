@@ -22,7 +22,7 @@ const STUDIO_COPY: Record<string, V2Copy> = {
     production: 'Producción',
     seeWork: 'Ver trabajos',
     manifestoTitle: 'Publicidad que la gente quiere ver.',
-    manifestoText: 'Nuestro estilo se caracteriza por el humor absurdo, los personajes memorables, la irreverencia y la capacidad de convertir una publicidad en entretenimiento que la gente quiere ver.',
+    manifestoText: 'Nuestro estilo se caracterizaba por el humor absurdo, los personajes memorables, la irreverencia y la capacidad de convertir una publicidad en entretenimiento que la gente quería ver.',
     portfolioTitle: 'Trabajos',
     portfolioText: 'Ideas, comerciales, ficción y universos para marcas y agencias.',
     hybridTitle: 'Filmamos lo real. Creamos lo imposible.',

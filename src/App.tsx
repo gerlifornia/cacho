@@ -1250,6 +1250,40 @@ const displayPosition = new Map(
   portfolioOrder.map(({ video }, position) => [video.id, position]),
 );
 
+function buildPortfolioRows(entries: typeof portfolioOrder) {
+  const rows: (typeof portfolioOrder)[] = [];
+  let start = 0;
+  while (start < entries.length) {
+    const isVertical = entries[start].video.isShort;
+    let end = start + 1;
+    while (end < entries.length && entries[end].video.isShort === isVertical) end++;
+
+    let preferThree = isVertical;
+    while (start < end) {
+      const remaining = end - start;
+      const size = remaining <= 3 ? remaining : remaining === 4 ? 2 : preferThree ? 3 : 2;
+      rows.push(entries.slice(start, start + size));
+      start += size;
+      preferThree = isVertical || !preferThree;
+    }
+  }
+  // If a format is ever represented by just one video, share its row with
+  // adjacent pieces instead of implicitly promoting it to full width.
+  for (let i = 0; i < rows.length && rows.length > 1; i++) {
+    if (rows[i].length !== 1) continue;
+    const first = Math.max(0, i - 1);
+    const combined = [...rows[first], ...rows[first + 1]];
+    const replacement = combined.length === 4
+      ? [combined.slice(0, 2), combined.slice(2)]
+      : [combined];
+    rows.splice(first, 2, ...replacement);
+    i = first;
+  }
+  return rows;
+}
+
+const portfolioRows = buildPortfolioRows(portfolioOrder);
+
 function adjacentPortfolioIndex(index: number | null, offset: -1 | 1) {
   const position = index === null ? (offset === 1 ? -1 : 0) : displayPosition.get(VIDEOS[index].id)!;
   return portfolioOrder[(position + offset + portfolioOrder.length) % portfolioOrder.length].index;
@@ -1335,77 +1369,79 @@ const PortfolioVideoCard = React.memo(function PortfolioVideoCard({
         openVideo();
       }}
     >
-      <img
-        src={`https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`}
-        onError={(event) => {
-          event.currentTarget.onerror = null;
-          event.currentTarget.src = `https://img.youtube.com/vi/${video.id}/hqdefault.jpg`;
-        }}
-        alt={`${galleryCopy.thumbnail}: ${title}`}
-        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-        loading={position < 3 && !video.isShort ? 'eager' : 'lazy'}
-        decoding="async"
-        width={video.isShort ? 1080 : 1920}
-        height={video.isShort ? 1920 : 1080}
-        fetchPriority={position < 2 ? 'high' : 'auto'}
-      />
+      <div className={`v2-card-media ${video.isShort ? 'v2-card-media-vertical' : ''}`}>
+        <img
+          src={`https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`}
+          onError={(event) => {
+            event.currentTarget.onerror = null;
+            event.currentTarget.src = `https://img.youtube.com/vi/${video.id}/hqdefault.jpg`;
+          }}
+          alt={`${galleryCopy.thumbnail}: ${title}`}
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+          loading={position < 3 && !video.isShort ? 'eager' : 'lazy'}
+          decoding="async"
+          width={video.isShort ? 1080 : 1920}
+          height={video.isShort ? 1920 : 1080}
+          fetchPriority={position < 2 ? 'high' : 'auto'}
+        />
 
-      {shouldRenderPreview && (
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute -inset-[10%] h-[120%] w-[120%] transition-opacity duration-200 ${
-            previewReady ? 'opacity-100' : 'opacity-0'
-          }`}
-        >
-          <YouTube
-            key={`autoplay-preview-${video.id}`}
-            videoId={video.id}
-            title={`${galleryCopy.silentPreview}: ${title}`}
-            className="pointer-events-none h-full w-full"
-            iframeClassName="pointer-events-none h-full w-full"
-            opts={{
-              width: video.isShort ? '1080' : '1920',
-              height: video.isShort ? '1920' : '1080',
-              playerVars: {
-                autoplay: 1,
-                controls: 0,
-                disablekb: 1,
-                fs: 0,
-                loop: 1,
-                playlist: video.id,
-                rel: 0,
-                modestbranding: 1,
-                playsinline: 1,
-                iv_load_policy: 3,
-                cc_load_policy: 0,
-                showinfo: 0,
-                mute: 1,
-                vq: 'hd1080',
-              },
-            }}
-            onReady={(event) => {
-              event.target.mute();
-              event.target.setVolume(0);
-              // YouTube suele iniciar algunas vistas previas en 360p cuando hay
-              // varios reproductores visibles. Solicitamos HD antes de reproducir.
-              event.target.setPlaybackQuality('hd1080');
-              event.target.playVideo();
-            }}
-            onPlay={(event) => {
-              event.target.setPlaybackQuality('hd1080');
-              setPreviewReady(true);
-            }}
-            onStateChange={(event) => {
-              if (event.data !== 1) {
-                setPreviewReady(false);
-              }
-            }}
-            onError={() => setPreviewReady(false)}
-          />
-        </div>
-      )}
+        {shouldRenderPreview && (
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute -inset-[10%] h-[120%] w-[120%] transition-opacity duration-200 ${
+              previewReady ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
+            <YouTube
+              key={`autoplay-preview-${video.id}`}
+              videoId={video.id}
+              title={`${galleryCopy.silentPreview}: ${title}`}
+              className="pointer-events-none h-full w-full"
+              iframeClassName="pointer-events-none h-full w-full"
+              opts={{
+                width: video.isShort ? '1080' : '1920',
+                height: video.isShort ? '1920' : '1080',
+                playerVars: {
+                  autoplay: 1,
+                  controls: 0,
+                  disablekb: 1,
+                  fs: 0,
+                  loop: 1,
+                  playlist: video.id,
+                  rel: 0,
+                  modestbranding: 1,
+                  playsinline: 1,
+                  iv_load_policy: 3,
+                  cc_load_policy: 0,
+                  showinfo: 0,
+                  mute: 1,
+                  vq: 'hd1080',
+                },
+              }}
+              onReady={(event) => {
+                event.target.mute();
+                event.target.setVolume(0);
+                // YouTube suele iniciar algunas vistas previas en 360p cuando hay
+                // varios reproductores visibles. Solicitamos HD antes de reproducir.
+                event.target.setPlaybackQuality('hd1080');
+                event.target.playVideo();
+              }}
+              onPlay={(event) => {
+                event.target.setPlaybackQuality('hd1080');
+                setPreviewReady(true);
+              }}
+              onStateChange={(event) => {
+                if (event.data !== 1) {
+                  setPreviewReady(false);
+                }
+              }}
+              onError={() => setPreviewReady(false)}
+            />
+          </div>
+        )}
+      </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-3 sm:p-5 lg:p-6">
+      <div className="v2-card-caption pointer-events-none absolute inset-x-0 bottom-0 z-10 p-3 sm:p-5 lg:p-6">
         <div className="mb-2 flex items-center gap-2 text-[8px] font-black uppercase tracking-[0.2em] text-[#B6F916] drop-shadow-[0_2px_5px_rgba(0,0,0,1)] sm:text-[10px]">
           <span className="h-px w-5 bg-[#B6F916] sm:w-7" />
           {String(position + 1).padStart(2, '0')}
@@ -1828,217 +1864,28 @@ export default function App() {
                 <h2 id="portfolio-heading">{studioCopy.portfolioTitle}<span className="text-[#B6F916]">.</span></h2>
                 <p>{studioCopy.portfolioText}</p>
               </StudioReveal>
-              <div className="mb-10 grid grid-cols-1 items-start gap-4 sm:mb-16 sm:gap-6 lg:grid-cols-2">
-                {latestFeaturedRows.map((row, rowIndex) => {
-                  const cards = row.map(({ video, index }) => (
-                    <PortfolioVideoCard
-                      key={video.id}
-                      video={video}
-                      index={index}
-                      position={displayPosition.get(video.id) ?? index}
-                      currentLang={currentLang}
-                      galleryCopy={siteCopy.gallery}
-                      isFeatured={row.length === 1}
-                      previewsEnabled={activeIndex === null}
-                      onOpen={openVideo}
-                    />
-                  ));
-                  if (rowIndex === 0) {
-                    return (
-                      <React.Fragment key={row[0].video.id}>
-                        {cards}
-                        <HybridProduction copy={studioCopy} onCase={() => openVideo(row[0].index)} />
-                      </React.Fragment>
-                    );
-                  }
-                  return row.length === 3 ? (
-                    <div key={row[0].video.id} className="grid grid-cols-1 items-start gap-4 sm:gap-6 lg:col-span-2 lg:grid-cols-3">
-                      {cards}
+              <div className="v2-video-feed">
+                {portfolioRows.map((row, rowIndex) => (
+                  <React.Fragment key={row[0].video.id}>
+                    <div className="v2-video-row" data-columns={row.length}>
+                      {row.map(({ video, index }) => (
+                        <PortfolioVideoCard
+                          key={video.id}
+                          video={video}
+                          index={index}
+                          position={displayPosition.get(video.id) ?? index}
+                          currentLang={currentLang}
+                          galleryCopy={siteCopy.gallery}
+                          isFeatured={row.length === 1}
+                          previewsEnabled={activeIndex === null}
+                          onOpen={openVideo}
+                        />
+                      ))}
                     </div>
-                  ) : (
-                    <React.Fragment key={row[0].video.id}>{cards}</React.Fragment>
-                  );
-                })}
-                {remainingLatestVideos.map(({ video, index }, position) => (
-                  <div
-                    key={video.id}
-                    className={remainingLatestVideos.length % 2 === 1 && position === remainingLatestVideos.length - 1
-                      ? 'lg:col-span-2 lg:mx-auto lg:w-[calc((100%_-_1.5rem)/2)]'
-                      : undefined}
-                  >
-                    <PortfolioVideoCard
-                      video={video}
-                      index={index}
-                      position={displayPosition.get(video.id) ?? index}
-                      currentLang={currentLang}
-                      galleryCopy={siteCopy.gallery}
-                      isFeatured={false}
-                      previewsEnabled={activeIndex === null}
-                      onOpen={openVideo}
-                    />
-                  </div>
+                    {rowIndex === 0 && <HybridProduction copy={studioCopy} onCase={() => openVideo(portfolioOrder[0].index)} />}
+                  </React.Fragment>
                 ))}
               </div>
-
-              {cachoHero && (
-                <div className="grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-2">
-                  <PortfolioVideoCard
-                    video={cachoHero.video}
-                    index={cachoHero.index}
-                    position={displayPosition.get(cachoHero.video.id) ?? cachoHero.index}
-                    currentLang={currentLang}
-                    galleryCopy={siteCopy.gallery}
-                    isFeatured
-                    previewsEnabled={activeIndex === null}
-                    onOpen={openVideo}
-                  />
-                </div>
-              )}
-
-              <div className="mt-4 grid grid-cols-1 items-start gap-4 sm:mt-6 sm:gap-6 lg:grid-cols-2">
-                {topWidescreen.map(({ video, index }) => (
-                  <PortfolioVideoCard
-                    key={video.id}
-                    video={video}
-                    index={index}
-                    position={displayPosition.get(video.id) ?? index}
-                    currentLang={currentLang}
-                    galleryCopy={siteCopy.gallery}
-                    isFeatured={false}
-                    previewsEnabled={activeIndex === null}
-                    onOpen={openVideo}
-                  />
-                ))}
-              </div>
-
-              {waveVideo && (
-                <div className="mt-4 grid grid-cols-1 items-start gap-4 sm:mt-6 sm:gap-6 lg:grid-cols-2">
-                  <PortfolioVideoCard
-                    video={waveVideo.video}
-                    index={waveVideo.index}
-                    position={displayPosition.get(waveVideo.video.id) ?? waveVideo.index}
-                    currentLang={currentLang}
-                    galleryCopy={siteCopy.gallery}
-                    isFeatured
-                    previewsEnabled={activeIndex === null}
-                    onOpen={openVideo}
-                  />
-                </div>
-              )}
-
-              <div className="mt-10 sm:mt-16">
-                <div className="grid grid-cols-2 items-start gap-3 sm:gap-5 lg:grid-cols-3">
-                  {verticalSpotlight.map(({ video, index }) => (
-                    <PortfolioVideoCard
-                      key={video.id}
-                      video={video}
-                      index={index}
-                      position={displayPosition.get(video.id) ?? index}
-                      currentLang={currentLang}
-                      galleryCopy={siteCopy.gallery}
-                      isFeatured={false}
-                      previewsEnabled={activeIndex === null}
-                      onOpen={openVideo}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              {lostDayVideo && (
-                <div className="mt-10 grid grid-cols-1 items-start gap-4 sm:mt-16 sm:gap-6 lg:grid-cols-2">
-                  <PortfolioVideoCard
-                    video={lostDayVideo.video}
-                    index={lostDayVideo.index}
-                    position={displayPosition.get(lostDayVideo.video.id) ?? lostDayVideo.index}
-                    currentLang={currentLang}
-                    galleryCopy={siteCopy.gallery}
-                    isFeatured
-                    previewsEnabled={activeIndex === null}
-                    onOpen={openVideo}
-                  />
-                </div>
-              )}
-
-              {torbeCampanella.length > 0 && (
-                <div className="mt-4 sm:mt-6">
-                  <div className="grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-2">
-                    {torbeCampanella.map(({ video, index }) => (
-                      <PortfolioVideoCard
-                        key={video.id}
-                        video={video}
-                        index={index}
-                        position={displayPosition.get(video.id) ?? index}
-                        currentLang={currentLang}
-                        galleryCopy={siteCopy.gallery}
-                        isFeatured={false}
-                        previewsEnabled={activeIndex === null}
-                        onOpen={openVideo}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {fan34VerticalRow.length > 0 && (
-                <div className="mt-10 sm:mt-16">
-                  <div className="grid grid-cols-2 items-start gap-3 sm:gap-5 lg:grid-cols-3">
-                    {fan34VerticalRow.map(({ video, index }) => (
-                      <PortfolioVideoCard
-                        key={video.id}
-                        video={video}
-                        index={index}
-                        position={displayPosition.get(video.id) ?? index}
-                        currentLang={currentLang}
-                        galleryCopy={siteCopy.gallery}
-                        isFeatured={false}
-                        previewsEnabled={activeIndex === null}
-                        onOpen={openVideo}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {(widescreenTail.length > 0 || remainingWidescreen.length > 0) && (
-                <div className="mt-4 sm:mt-6">
-                  <div className="grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-flow-row-dense lg:grid-cols-2">
-                    {[...widescreenTail, ...remainingWidescreen].map(({ video, index }) => (
-                      <PortfolioVideoCard
-                        key={video.id}
-                        video={video}
-                        index={index}
-                        position={displayPosition.get(video.id) ?? index}
-                        currentLang={currentLang}
-                        galleryCopy={siteCopy.gallery}
-                        isFeatured={video.id === 'M3VQ0VydAUc' || video.id === 'ETbeFjhkiAA'}
-                        previewsEnabled={activeIndex === null}
-                        onOpen={openVideo}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {remainingVertical.length > 0 && (
-                <div className="mt-10 sm:mt-16">
-                  <div className="grid grid-cols-2 items-start gap-3 sm:gap-5 lg:grid-cols-3">
-                    {remainingVertical.map(({ video, index }) => (
-                      <PortfolioVideoCard
-                        key={video.id}
-                        video={video}
-                        index={index}
-                        position={displayPosition.get(video.id) ?? index}
-                        currentLang={currentLang}
-                        galleryCopy={siteCopy.gallery}
-                        isFeatured={false}
-                        previewsEnabled={activeIndex === null}
-                        onOpen={openVideo}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
-
             </section>
           </>
         ) : (

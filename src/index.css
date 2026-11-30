@@ -89,9 +89,14 @@ html[lang="zh"] .v2-hero-title, html[lang="hi"] .v2-hero-title, html[lang="bn"] 
 .v2-gallery-header { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding-bottom: 22px; }
 .v2-gallery-header h2 { font: 900 clamp(44px,5vw,90px)/.87 var(--studio-display); text-transform: uppercase; letter-spacing: -.06em; }
 .v2-gallery-header p { color: var(--studio-muted); font-size: clamp(14px,1.1vw,17px); line-height: 1.5; text-align: end; }
+.v2-video-feed { display: grid; gap: clamp(12px,1.6vw,26px); }
+.v2-video-row { display: grid; gap: clamp(8px,1.35vw,24px); grid-template-columns: minmax(0,1fr); align-items: start; }
+.v2-video-row[data-columns="2"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.v2-video-row[data-columns="3"] { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .v2-card { background: #121610; }
 .v2-card:hover { border-color: var(--studio-lime); }
 .v2-card h3 { font-family: var(--studio-display); text-wrap: balance; }
+.v2-card-media { position: absolute; inset: 0; overflow: hidden; }
 .v2-hybrid { grid-column: 1 / -1; border: 1px solid #323d29; background: #141a11; border-radius: 24px; overflow: hidden; margin: 8px 0; position: relative; }
 .v2-hybrid-content { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: clamp(24px,5vw,88px); align-items: start; padding: clamp(24px,4vw,66px); }
 .v2-hybrid h2 { max-width: 860px; }
@@ -153,6 +158,15 @@ html[lang="zh"] .v2-hero-title, html[lang="hi"] .v2-hero-title, html[lang="bn"] 
   .v2-manifesto h2, .v2-hybrid h2 { font-size: clamp(35px,8vw,58px); }
   .v2-gallery-header { padding-block: 33px 16px; display: block; }
   .v2-gallery-header p { text-align: start; margin-top: 12px; }
+  .v2-video-row { align-items: stretch; }
+  .v2-card { aspect-ratio: auto; min-width: 0; }
+  .v2-card-media { position: relative; inset: auto; aspect-ratio: 16 / 9; }
+  .v2-card-media-vertical { aspect-ratio: 9 / 16; }
+  .v2-card-caption { position: static; padding: 8px 7px 10px; overflow-wrap: anywhere; }
+  .v2-card-caption h3 { font-size: clamp(11px,2.4vw,15px); line-height: 1.1; }
+  .v2-card-caption p { font-size: 9px; letter-spacing: .02em; }
+  .v2-card-caption > div { margin-bottom: 4px; gap: 4px; }
+  .v2-card-caption > div > span { width: 12px; }
   .v2-stage-grid { grid-template-columns: 1fr; }
   .v2-stage:not(:first-child) { border-inline-start: 0; border-top: 1px solid #323d29; }
   .v2-contact-actions { justify-content: start; }

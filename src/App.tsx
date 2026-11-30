@@ -1852,21 +1852,26 @@ export default function App() {
         {activeTab === 'trabajos' ? (
           <>
             <StudioHero hero={siteCopy.hero} copy={studioCopy} onWork={() => goToPortfolioSection('portfolio')} onProduction={() => goToPortfolioSection('produccion')} />
-            <section className="v2-press">
-              <div className="v2-press-message">
-                <p>{siteCopy.press.eyebrow}</p>
-                <p>{siteCopy.press.headline}</p>
-              </div>
-              <div className="v2-press-links">
-                <a href="https://www.clarin.com/zonales/cacho-primer-influencer-argentino-masivo-creado-ia_0_P5rpeasv5j.html" target="_blank" rel="noreferrer" aria-label={siteCopy.press.clarinAria}>
-                  <img src={CLARIN_LOGO_SRC} alt="Clarín" /><ArrowUpRight size={17} />
-                </a>
-                <a href="https://www.infobae.com/tendencias/2026/07/31/el-fenomeno-detras-de-cacho-el-influencer-creado-con-inteligencia-artificial-que-paso-de-un-hobby-a-trabajar-con-grandes-marcas/" target="_blank" rel="noreferrer" aria-label={siteCopy.press.infobaeAria}>
-                  <img src={INFOBAE_LOGO_SRC} alt="Infobae" /><ArrowUpRight size={17} />
-                </a>
-              </div>
-            </section>
-            <StudioManifesto copy={studioCopy} badge={siteCopy.hero.badge} />
+            <div className="v2-intro">
+              <section className="v2-press" aria-label={siteCopy.press.eyebrow}>
+                <img className="v2-press-seal" src="/cacho-classic-seal.webp" alt="" aria-hidden="true" width={900} height={898} decoding="async" />
+                <div className="v2-press-sticker">
+                  <div className="v2-press-message">
+                    <p>{siteCopy.press.eyebrow}<span aria-hidden="true" /></p>
+                    <p>{siteCopy.press.headline}</p>
+                  </div>
+                  <div className="v2-press-links">
+                    <a href="https://www.clarin.com/zonales/cacho-primer-influencer-argentino-masivo-creado-ia_0_P5rpeasv5j.html" target="_blank" rel="noreferrer" aria-label={siteCopy.press.clarinAria}>
+                      <img src={CLARIN_LOGO_SRC} alt="Clarín" /><ArrowUpRight size={17} />
+                    </a>
+                    <a href="https://www.infobae.com/tendencias/2026/07/31/el-fenomeno-detras-de-cacho-el-influencer-creado-con-inteligencia-artificial-que-paso-de-un-hobby-a-trabajar-con-grandes-marcas/" target="_blank" rel="noreferrer" aria-label={siteCopy.press.infobaeAria}>
+                      <img src={INFOBAE_LOGO_SRC} alt="Infobae" /><ArrowUpRight size={17} />
+                    </a>
+                  </div>
+                </div>
+              </section>
+              <StudioManifesto copy={studioCopy} badge={siteCopy.hero.badge} />
+            </div>
             {/* Portfolio Feed - Galería cinematográfica curada */}
             <section id="portfolio" className="v2-gallery relative z-10" aria-labelledby="portfolio-heading">
               <StudioReveal className="v2-gallery-header">

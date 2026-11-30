@@ -1614,6 +1614,8 @@ const updateMetaContent = (selector: string, content: string) => {
 export default function App() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState<'trabajos' | 'nosotros'>('trabajos');
+  const [activePortfolioSection, setActivePortfolioSection] = useState<'portfolio' | 'produccion'>('portfolio');
+  const navigationLockUntil = useRef(0);
   
   // La portada es la versión española; los demás idiomas tienen una URL rastreable propia.
   const [currentLang, setCurrentLang] = useState<Language>(() => {
@@ -1641,6 +1643,38 @@ export default function App() {
       pendingSection.current = null;
       document.getElementById(section)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  }, [activeTab]);
+
+  // Keep the navigation highlight in sync with the embedded production section.
+  // During a smooth programmatic scroll, preserve the section the visitor chose.
+  useEffect(() => {
+    if (activeTab !== 'trabajos') return;
+    let frame = 0;
+    const sync = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        if (Date.now() < navigationLockUntil.current) return;
+        const production = document.getElementById('produccion');
+        if (!production) return;
+        const rect = production.getBoundingClientRect();
+        const line = Math.min(window.innerHeight * 0.35, 260);
+        setActivePortfolioSection(rect.top <= line && rect.bottom > line ? 'produccion' : 'portfolio');
+      });
+    };
+    const onManualScroll = () => { navigationLockUntil.current = 0; };
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    window.addEventListener('wheel', onManualScroll, { passive: true });
+    window.addEventListener('touchstart', onManualScroll, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', sync);
+      window.removeEventListener('resize', sync);
+      window.removeEventListener('wheel', onManualScroll);
+      window.removeEventListener('touchstart', onManualScroll);
+    };
   }, [activeTab]);
 
   // Close language menu when clicking outside
@@ -1731,11 +1765,17 @@ export default function App() {
 
   const handleTabChange = useCallback((tab: 'trabajos' | 'nosotros') => {
     pendingSection.current = null;
+    if (tab === 'trabajos') {
+      navigationLockUntil.current = Date.now() + 1400;
+      setActivePortfolioSection('portfolio');
+    }
     setActiveTab(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const goToPortfolioSection = useCallback((section: string) => {
+  const goToPortfolioSection = useCallback((section: 'portfolio' | 'produccion') => {
+    navigationLockUntil.current = Date.now() + 1400;
+    setActivePortfolioSection(section);
     if (activeTab === 'trabajos') {
       document.getElementById(section)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
@@ -1821,8 +1861,8 @@ export default function App() {
             <span className="v2-brand-name">cacho<b>.ai</b></span>
           </button>
           <nav className="v2-nav-menu" aria-label={t.nav.trabajos}>
-            <button type="button" onClick={() => goToPortfolioSection('portfolio')} aria-current={activeTab === 'trabajos' ? 'page' : undefined}>{t.nav.trabajos}</button>
-            <button type="button" onClick={() => goToPortfolioSection('produccion')}>{studioCopy.production}</button>
+            <button type="button" onClick={() => goToPortfolioSection('portfolio')} aria-current={activeTab === 'trabajos' && activePortfolioSection === 'portfolio' ? 'location' : undefined}>{t.nav.trabajos}</button>
+            <button type="button" onClick={() => goToPortfolioSection('produccion')} aria-current={activeTab === 'trabajos' && activePortfolioSection === 'produccion' ? 'location' : undefined}>{studioCopy.production}</button>
             <button type="button" onClick={() => handleTabChange('nosotros')} aria-current={activeTab === 'nosotros' ? 'page' : undefined}>{t.nav.nosotros}</button>
           </nav>
           <div className="v2-nav-end">
@@ -1876,7 +1916,6 @@ export default function App() {
               }
             />
             <div className="v2-intro">
-              <img className="v2-press-seal" src="/cacho-classic-seal.webp" alt="" aria-hidden="true" width={900} height={898} decoding="async" />
               <StudioManifesto copy={studioCopy} badge={siteCopy.hero.badge} />
             </div>
             {/* Portfolio Feed - Galería cinematográfica curada */}

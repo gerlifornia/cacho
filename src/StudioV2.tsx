@@ -169,11 +169,12 @@ export function StudioReveal({ children, className }: { children: ReactNode; cla
   );
 }
 
-export function StudioHero({ hero, copy, onWork, onProduction }: {
+export function StudioHero({ hero, copy, onWork, onProduction, pressSticker }: {
   hero: { eyebrow: string; title1: string; title2: string; title3: string; aiLabel: string; subtitle: string };
   copy: V2Copy;
   onWork: () => void;
   onProduction: () => void;
+  pressSticker: ReactNode;
 }) {
   const reduceMotion = useReducedMotion();
   return (
@@ -194,6 +195,7 @@ export function StudioHero({ hero, copy, onWork, onProduction }: {
           <button type="button" className="v2-button v2-button-outline" onClick={onProduction}>{copy.production}<ArrowUpRight size={18} /></button>
         </div>
       </motion.div>
+      {pressSticker}
       <span className="v2-hero-caption" aria-hidden="true">CACHO.Ai <span>©</span> FILM PRODUCTION</span>
     </section>
   );

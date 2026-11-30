@@ -1313,6 +1313,7 @@ const PortfolioVideoCard = React.memo(function PortfolioVideoCard({
   const cardRef = useRef<HTMLElement | null>(null);
   const [isNearViewport, setIsNearViewport] = useState(false);
   const [previewReady, setPreviewReady] = useState(false);
+  const previewRetried = useRef(false);
   const title = video.titles[currentLang] || video.titles.en || video.titles.es;
   const shouldRenderPreview = previewsEnabled && isNearViewport;
 
@@ -1321,6 +1322,7 @@ const PortfolioVideoCard = React.memo(function PortfolioVideoCard({
     if (!card || !previewsEnabled) {
       setIsNearViewport(false);
       setPreviewReady(false);
+      previewRetried.current = false;
       return;
     }
 
@@ -1333,6 +1335,7 @@ const PortfolioVideoCard = React.memo(function PortfolioVideoCard({
       ([entry]) => {
         setIsNearViewport(entry.isIntersecting);
         if (!entry.isIntersecting) {
+          previewRetried.current = false;
           setPreviewReady(false);
         }
       },
@@ -1363,7 +1366,7 @@ const PortfolioVideoCard = React.memo(function PortfolioVideoCard({
       aria-label={`${galleryCopy.openVideo}: ${title}`}
       className={`v2-card group relative block w-full touch-manipulation cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-zinc-950 outline-none transition-[border-color,transform] duration-500 hover:border-[#B6F916]/70 focus-visible:border-[#B6F916] focus-visible:ring-2 focus-visible:ring-[#B6F916]/60 sm:rounded-2xl ${
         video.isShort ? 'aspect-[9/16]' : 'aspect-video'
-      } ${isFeatured ? 'lg:col-span-2' : ''}`}
+      } ${isFeatured ? 'lg:col-span-2' : ''} ${video.id === 'Gbry0g5XvVQ' ? 'v2-card-odp' : ''}`}
       onClick={(event) => {
         event.preventDefault();
         openVideo();
@@ -1377,7 +1380,7 @@ const PortfolioVideoCard = React.memo(function PortfolioVideoCard({
             event.currentTarget.src = `https://img.youtube.com/vi/${video.id}/hqdefault.jpg`;
           }}
           alt={`${galleryCopy.thumbnail}: ${title}`}
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+          className={`v2-card-poster pointer-events-none absolute inset-0 z-10 h-full w-full object-cover transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.025] ${previewReady ? 'opacity-0' : 'opacity-100'}`}
           loading={position < 3 && !video.isShort ? 'eager' : 'lazy'}
           decoding="async"
           width={video.isShort ? 1080 : 1920}
@@ -1388,9 +1391,7 @@ const PortfolioVideoCard = React.memo(function PortfolioVideoCard({
         {shouldRenderPreview && (
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute -inset-[10%] h-[120%] w-[120%] transition-opacity duration-200 ${
-              previewReady ? 'opacity-100' : 'opacity-0'
-            }`}
+            className="v2-card-preview pointer-events-none absolute -inset-[10%] h-[120%] w-[120%]"
           >
             <YouTube
               key={`autoplay-preview-${video.id}`}
@@ -1421,6 +1422,10 @@ const PortfolioVideoCard = React.memo(function PortfolioVideoCard({
               onReady={(event) => {
                 event.target.mute();
                 event.target.setVolume(0);
+                const iframe = event.target.getIframe();
+                if (iframe && !iframe.allow.includes('autoplay')) {
+                  iframe.allow = [iframe.allow, 'autoplay'].filter(Boolean).join('; ');
+                }
                 // YouTube suele iniciar algunas vistas previas en 360p cuando hay
                 // varios reproductores visibles. Solicitamos HD antes de reproducir.
                 event.target.setPlaybackQuality('hd1080');
@@ -1431,8 +1436,12 @@ const PortfolioVideoCard = React.memo(function PortfolioVideoCard({
                 setPreviewReady(true);
               }}
               onStateChange={(event) => {
-                if (event.data !== 1) {
-                  setPreviewReady(false);
+                if (event.data === 1) {
+                  setPreviewReady(true);
+                } else if ((event.data === -1 || event.data === 5) && !previewRetried.current) {
+                  previewRetried.current = true;
+                  event.target.mute();
+                  event.target.playVideo();
                 }
               }}
               onError={() => setPreviewReady(false)}
@@ -1441,7 +1450,7 @@ const PortfolioVideoCard = React.memo(function PortfolioVideoCard({
         )}
       </div>
 
-      <div className="v2-card-caption pointer-events-none absolute inset-x-0 bottom-0 z-10 p-3 sm:p-5 lg:p-6">
+      <div className="v2-card-caption pointer-events-none absolute inset-x-0 bottom-0 z-20 p-3 sm:p-5 lg:p-6">
         <div className="mb-2 flex items-center gap-2 text-[8px] font-black uppercase tracking-[0.2em] text-[#B6F916] drop-shadow-[0_2px_5px_rgba(0,0,0,1)] sm:text-[10px]">
           <span className="h-px w-5 bg-[#B6F916] sm:w-7" />
           {String(position + 1).padStart(2, '0')}

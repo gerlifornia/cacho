@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowDown, ArrowUpRight, Camera, Clapperboard, Layers3 } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Camera, Clapperboard, Layers3, Pause, Play } from 'lucide-react';
+import { useState } from 'react';
 import type { ReactNode } from 'react';
 
 type V2Copy = {
@@ -22,7 +23,7 @@ const STUDIO_COPY: Record<string, V2Copy> = {
     production: 'Producción',
     seeWork: 'Ver trabajos',
     manifestoTitle: 'Publicidad que la gente quiere ver.',
-    manifestoText: 'Nuestro estilo se caracterizaba por el humor absurdo, los personajes memorables, la irreverencia y la capacidad de convertir una publicidad en entretenimiento que la gente quería ver.',
+    manifestoText: 'Nuestro estilo se caracteriza por el humor disruptivo, personajes memorables y la capacidad de convertir una publicidad en entretenimiento que la gente quería ver.',
     portfolioTitle: 'Trabajos',
     portfolioText: 'Ideas, comerciales, ficción y universos para marcas y agencias.',
     hybridTitle: 'Filmamos lo real. Creamos lo imposible.',
@@ -35,7 +36,7 @@ const STUDIO_COPY: Record<string, V2Copy> = {
   en: {
     production: 'Production', seeWork: 'See our work',
     manifestoTitle: 'Advertising people want to watch.',
-    manifestoText: 'Our style combines absurd humor, memorable characters, irreverence and the ability to turn advertising into entertainment people genuinely want to watch.',
+    manifestoText: 'Our style combines disruptive humor, memorable characters and the ability to turn advertising into entertainment people genuinely want to watch.',
     portfolioTitle: 'Our work', portfolioText: 'Ideas, commercials, fiction and worlds for brands and agencies.',
     hybridTitle: 'We film the real. We create the impossible.',
     hybridText: 'We combine live-action filmmaking, creative direction and AI post-production. Our filming equipment and post-production studio give ideas cinematic scale.',
@@ -47,7 +48,7 @@ const STUDIO_COPY: Record<string, V2Copy> = {
   pt: {
     production: 'Produção', seeWork: 'Ver trabalhos',
     manifestoTitle: 'Publicidade que as pessoas querem ver.',
-    manifestoText: 'Nosso estilo combina humor absurdo, personagens memoráveis, irreverência e a capacidade de transformar publicidade em entretenimento que as pessoas querem assistir.',
+    manifestoText: 'Nosso estilo combina humor disruptivo, personagens memoráveis e a capacidade de transformar publicidade em entretenimento que as pessoas querem assistir.',
     portfolioTitle: 'Trabalhos', portfolioText: 'Ideias, comerciais, ficção e universos para marcas e agências.',
     hybridTitle: 'Filmamos o real. Criamos o impossível.',
     hybridText: 'Integramos filmagem tradicional, direção criativa e pós-produção com IA. Temos equipamentos de filmagem e estúdio de pós-produção para dar escala cinematográfica às ideias.',
@@ -57,7 +58,7 @@ const STUDIO_COPY: Record<string, V2Copy> = {
   fr: {
     production: 'Production', seeWork: 'Voir nos projets',
     manifestoTitle: 'La publicité que l’on a envie de regarder.',
-    manifestoText: 'Notre style associe humour absurde, personnages mémorables, irrévérence et la capacité de transformer la publicité en véritable divertissement.',
+    manifestoText: 'Notre style associe humour disruptif, personnages mémorables et la capacité de transformer la publicité en un divertissement que le public a envie de regarder.',
     portfolioTitle: 'Nos projets', portfolioText: 'Des idées, des films publicitaires, des fictions et des univers pour les marques et les agences.',
     hybridTitle: 'Nous filmons le réel. Nous créons l’impossible.',
     hybridText: 'Nous réunissons tournage réel, direction créative et postproduction par IA. Notre matériel de tournage et notre studio de postproduction donnent aux idées une dimension cinématographique.',
@@ -67,7 +68,7 @@ const STUDIO_COPY: Record<string, V2Copy> = {
   zh: {
     production: '制作', seeWork: '查看作品',
     manifestoTitle: '让人真正想看的广告。',
-    manifestoText: '我们的风格融合荒诞幽默、令人难忘的角色与不拘一格的创意，将广告变成观众真正想看的娱乐内容。',
+    manifestoText: '我们的风格融合打破常规的幽默和令人难忘的角色，将广告变成观众真正想看的娱乐内容。',
     portfolioTitle: '作品', portfolioText: '为品牌和代理商打造创意、广告、故事和视觉世界。',
     hybridTitle: '拍摄真实。创造不可能。',
     hybridText: '我们结合真人拍摄、创意指导与 AI 后期制作。拍摄设备和后期制作工作室让创意拥有电影级规模。',
@@ -77,7 +78,7 @@ const STUDIO_COPY: Record<string, V2Copy> = {
   hi: {
     production: 'प्रोडक्शन', seeWork: 'हमारा काम देखें',
     manifestoTitle: 'ऐसे विज्ञापन जिन्हें लोग देखना चाहें।',
-    manifestoText: 'हमारी शैली बेतुके हास्य, यादगार किरदारों, बेबाकी और विज्ञापन को ऐसा मनोरंजन बनाने की क्षमता का मेल है जिसे लोग सच में देखना चाहते हैं।',
+    manifestoText: 'हमारी शैली परंपराओं को तोड़ने वाले हास्य, यादगार किरदारों और विज्ञापन को ऐसा मनोरंजन बनाने की क्षमता का मेल है जिसे लोग सच में देखना चाहते हैं।',
     portfolioTitle: 'हमारा काम', portfolioText: 'ब्रांडों और एजेंसियों के लिए विचार, विज्ञापन, कहानियाँ और नए संसार।',
     hybridTitle: 'हम वास्तविकता फिल्माते हैं। असंभव रचते हैं।',
     hybridText: 'हम वास्तविक शूटिंग, रचनात्मक निर्देशन और AI पोस्ट-प्रोडक्शन को जोड़ते हैं। हमारे फिल्मांकन उपकरण और पोस्ट-प्रोडक्शन स्टूडियो विचारों को सिनेमाई आकार देते हैं।',
@@ -87,7 +88,7 @@ const STUDIO_COPY: Record<string, V2Copy> = {
   ar: {
     production: 'الإنتاج', seeWork: 'شاهد أعمالنا',
     manifestoTitle: 'إعلانات يرغب الناس في مشاهدتها.',
-    manifestoText: 'يجمع أسلوبنا بين الفكاهة العبثية والشخصيات التي لا تُنسى والجرأة والقدرة على تحويل الإعلان إلى ترفيه يرغب الجمهور حقًا في مشاهدته.',
+    manifestoText: 'يجمع أسلوبنا بين الفكاهة التي تكسر المألوف والشخصيات التي لا تُنسى والقدرة على تحويل الإعلان إلى ترفيه يرغب الجمهور حقًا في مشاهدته.',
     portfolioTitle: 'أعمالنا', portfolioText: 'أفكار وإعلانات وأعمال خيالية وعوالم إبداعية للعلامات التجارية والوكالات.',
     hybridTitle: 'نصوّر الواقع. ونبتكر المستحيل.',
     hybridText: 'نجمع التصوير الحقيقي والإخراج الإبداعي وما بعد الإنتاج بالذكاء الاصطناعي. تمنح معدات التصوير واستوديو ما بعد الإنتاج أفكارنا بعدًا سينمائيًا.',
@@ -97,7 +98,7 @@ const STUDIO_COPY: Record<string, V2Copy> = {
   bn: {
     production: 'প্রোডাকশন', seeWork: 'আমাদের কাজ দেখুন',
     manifestoTitle: 'বিজ্ঞাপন যা মানুষ দেখতে চায়।',
-    manifestoText: 'আমাদের শৈলীতে রয়েছে উদ্ভট হাস্যরস, স্মরণীয় চরিত্র, সাহসী সৃজনশীলতা এবং বিজ্ঞাপনকে এমন বিনোদনে পরিণত করার ক্ষমতা যা মানুষ সত্যিই দেখতে চায়।',
+    manifestoText: 'আমাদের শৈলীতে রয়েছে প্রচলিত ধারা ভাঙা হাস্যরস, স্মরণীয় চরিত্র এবং বিজ্ঞাপনকে এমন বিনোদনে পরিণত করার ক্ষমতা যা মানুষ সত্যিই দেখতে চায়।',
     portfolioTitle: 'আমাদের কাজ', portfolioText: 'ব্র্যান্ড ও এজেন্সির জন্য ধারণা, বিজ্ঞাপন, কল্পকাহিনি ও নতুন জগৎ।',
     hybridTitle: 'বাস্তবকে ধারণ করি। অসম্ভবকে সৃষ্টি করি।',
     hybridText: 'বাস্তব শুটিং, সৃজনশীল পরিচালনা এবং AI পোস্ট-প্রোডাকশনকে একত্র করি। আমাদের শুটিং সরঞ্জাম ও পোস্ট-প্রোডাকশন স্টুডিও ধারণাকে চলচ্চিত্রের মাত্রা দেয়।',
@@ -107,7 +108,7 @@ const STUDIO_COPY: Record<string, V2Copy> = {
   ru: {
     production: 'Производство', seeWork: 'Смотреть работы',
     manifestoTitle: 'Реклама, которую хочется смотреть.',
-    manifestoText: 'Наш стиль объединяет абсурдный юмор, запоминающихся персонажей, дерзость и умение превращать рекламу в развлечение, которое действительно хочется смотреть.',
+    manifestoText: 'Наш стиль объединяет нестандартный юмор, запоминающихся персонажей и умение превращать рекламу в развлечение, которое действительно хочется смотреть.',
     portfolioTitle: 'Наши работы', portfolioText: 'Идеи, реклама, художественные фильмы и миры для брендов и агентств.',
     hybridTitle: 'Снимаем реальное. Создаём невозможное.',
     hybridText: 'Мы объединяем реальные съёмки, творческую режиссуру и постпродакшн с ИИ. Съёмочное оборудование и студия постпродакшна придают идеям кинематографический масштаб.',
@@ -117,7 +118,7 @@ const STUDIO_COPY: Record<string, V2Copy> = {
   id: {
     production: 'Produksi', seeWork: 'Lihat karya',
     manifestoTitle: 'Iklan yang ingin ditonton orang.',
-    manifestoText: 'Gaya kami memadukan humor absurd, karakter yang tak terlupakan, keberanian, dan kemampuan mengubah iklan menjadi hiburan yang benar-benar ingin ditonton orang.',
+    manifestoText: 'Gaya kami memadukan humor disruptif, karakter yang tak terlupakan, dan kemampuan mengubah iklan menjadi hiburan yang benar-benar ingin ditonton orang.',
     portfolioTitle: 'Karya kami', portfolioText: 'Ide, iklan, fiksi, dan dunia visual untuk merek serta agensi.',
     hybridTitle: 'Kami merekam yang nyata. Menciptakan yang mustahil.',
     hybridText: 'Kami menggabungkan pengambilan gambar nyata, arahan kreatif, dan pascaproduksi AI. Peralatan syuting dan studio pascaproduksi kami memberikan skala sinematik pada ide.',
@@ -126,8 +127,31 @@ const STUDIO_COPY: Record<string, V2Copy> = {
   },
 };
 
+type OdpCopy = {
+  collaboration: string;
+  currentWork: string;
+  comparison: string;
+  chromaLabel: string;
+  finalLabel: string;
+  pause: string;
+  play: string;
+};
+
+const ODP_COPY: Record<string, OdpCopy> = {
+  es: { collaboration: 'Trabajamos actualmente con', currentWork: 'Actualmente trabajamos para OTRO DÍA PERDIDO, el programa de Mario Pergolini en eltrece, en la realización híbrida de sus piezas. Combinamos filmación real con IA aplicada a la postproducción.', comparison: 'Recreación visual del croma a partir de un fotograma de Cien Viejos 2.', chromaLabel: 'Croma · recreación', finalLabel: 'Postproducción + IA', pause: 'Pausar comparación', play: 'Reproducir comparación' },
+  en: { collaboration: 'Currently working with', currentWork: 'We currently work with OTRO DÍA PERDIDO, Mario Pergolini’s television show on eltrece, on hybrid production. We combine live-action filming with AI in post-production.', comparison: 'Visual reconstruction of the green screen from a Cien Viejos 2 frame.', chromaLabel: 'Green screen · recreation', finalLabel: 'Post-production + AI', pause: 'Pause comparison', play: 'Play comparison' },
+  pt: { collaboration: 'Trabalhamos atualmente com', currentWork: 'Trabalhamos atualmente com OTRO DÍA PERDIDO, o programa de Mario Pergolini no eltrece, na produção híbrida. Combinamos filmagem real com IA na pós-produção.', comparison: 'Recriação visual do chroma key a partir de um fotograma de Cien Viejos 2.', chromaLabel: 'Chroma · recriação', finalLabel: 'Pós-produção + IA', pause: 'Pausar comparação', play: 'Reproduzir comparação' },
+  fr: { collaboration: 'Collaboration actuelle', currentWork: 'Nous travaillons actuellement pour OTRO DÍA PERDIDO, l’émission de Mario Pergolini sur eltrece, en production hybride. Nous combinons tournage réel et IA en postproduction.', comparison: 'Reconstitution visuelle du fond vert à partir d’une image de Cien Viejos 2.', chromaLabel: 'Fond vert · reconstitution', finalLabel: 'Postproduction + IA', pause: 'Mettre en pause', play: 'Relancer la comparaison' },
+  zh: { collaboration: '当前合作', currentWork: '我们目前为 eltrece 电视台 Mario Pergolini 主持的 OTRO DÍA PERDIDO 节目提供混合制作服务，将真人拍摄与 AI 后期制作相结合。', comparison: '基于 Cien Viejos 2 画面进行的绿幕视觉重现。', chromaLabel: '绿幕 · 重现', finalLabel: 'AI 后期制作', pause: '暂停对比', play: '播放对比' },
+  hi: { collaboration: 'वर्तमान सहयोग', currentWork: 'हम वर्तमान में eltrece पर Mario Pergolini के कार्यक्रम OTRO DÍA PERDIDO के लिए हाइब्रिड प्रोडक्शन कर रहे हैं। हम वास्तविक शूटिंग और AI पोस्ट-प्रोडक्शन को जोड़ते हैं।', comparison: 'Cien Viejos 2 के एक फ्रेम से ग्रीन स्क्रीन का दृश्य पुनर्निर्माण।', chromaLabel: 'ग्रीन स्क्रीन · पुनर्निर्माण', finalLabel: 'पोस्ट-प्रोडक्शन + AI', pause: 'तुलना रोकें', play: 'तुलना चलाएँ' },
+  ar: { collaboration: 'تعاون حالي', currentWork: 'نعمل حاليًا مع برنامج OTRO DÍA PERDIDO الذي يقدمه Mario Pergolini على eltrece في الإنتاج الهجين، من خلال الجمع بين التصوير الحقيقي والذكاء الاصطناعي في مرحلة ما بعد الإنتاج.', comparison: 'إعادة إنشاء بصرية للشاشة الخضراء من لقطة من Cien Viejos 2.', chromaLabel: 'شاشة خضراء · إعادة إنشاء', finalLabel: 'ما بعد الإنتاج + AI', pause: 'إيقاف المقارنة مؤقتًا', play: 'تشغيل المقارنة' },
+  bn: { collaboration: 'বর্তমান সহযোগিতা', currentWork: 'আমরা বর্তমানে eltrece-তে Mario Pergolini-এর OTRO DÍA PERDIDO অনুষ্ঠানের জন্য হাইব্রিড প্রোডাকশনে কাজ করছি। বাস্তব শুটিং ও AI পোস্ট-প্রোডাকশনকে একত্র করছি।', comparison: 'Cien Viejos 2-এর একটি ফ্রেম থেকে গ্রিন স্ক্রিনের দৃশ্যগত পুনর্নির্মাণ।', chromaLabel: 'গ্রিন স্ক্রিন · পুনর্নির্মাণ', finalLabel: 'পোস্ট-প্রোডাকশন + AI', pause: 'তুলনা থামান', play: 'তুলনা চালান' },
+  ru: { collaboration: 'Текущее сотрудничество', currentWork: 'Мы сейчас работаем над гибридным производством для OTRO DÍA PERDIDO, программы Марио Перголини на eltrece. Сочетаем реальные съёмки с постпродакшном на базе ИИ.', comparison: 'Визуальная реконструкция хромакея по кадру из Cien Viejos 2.', chromaLabel: 'Хромакей · реконструкция', finalLabel: 'Постпродакшн + ИИ', pause: 'Приостановить сравнение', play: 'Воспроизвести сравнение' },
+  id: { collaboration: 'Kolaborasi saat ini', currentWork: 'Saat ini kami bekerja untuk OTRO DÍA PERDIDO, acara Mario Pergolini di eltrece, dalam produksi hibrida. Kami menggabungkan syuting nyata dengan AI dalam pascaproduksi.', comparison: 'Rekonstruksi visual layar hijau dari frame Cien Viejos 2.', chromaLabel: 'Layar hijau · rekonstruksi', finalLabel: 'Pascaproduksi + AI', pause: 'Jeda perbandingan', play: 'Putar perbandingan' },
+};
+
 export function getStudioCopy(language: string) {
-  return STUDIO_COPY[language] || STUDIO_COPY.en;
+  return { ...(STUDIO_COPY[language] || STUDIO_COPY.en), ...(ODP_COPY[language] || ODP_COPY.en) };
 }
 
 export function StudioReveal({ children, className }: { children: ReactNode; className?: string }) {
@@ -187,8 +211,28 @@ export function StudioManifesto({ copy, badge }: { copy: V2Copy; badge: string }
 }
 
 const STAGE_ICONS = [Camera, Clapperboard, Layers3];
+const STAGE_IMAGES = ['/mario-odp-chroma.webp', '/mario-odp-final.webp', '/studio-ai-stage.webp'];
 
-export function HybridProduction({ copy, onCase }: { copy: V2Copy; onCase: () => void }) {
+function ChromaComparison({ copy }: { copy: OdpCopy }) {
+  const reducedMotion = useReducedMotion();
+  const [paused, setPaused] = useState(false);
+  return (
+    <figure className="v2-comparison">
+      <div className={`v2-comparison-visual ${paused || reducedMotion ? 'is-paused' : ''}`}>
+        <img className="v2-comparison-final" src="/mario-odp-final.webp" width="1280" height="720" loading="lazy" alt="Mario Pergolini · Cien Viejos 2" />
+        <img className="v2-comparison-chroma" src="/mario-odp-chroma.webp" width="1280" height="720" loading="lazy" alt="" aria-hidden="true" />
+        <div className="v2-comparison-divider" aria-hidden="true" />
+        <span className="v2-comparison-tag v2-comparison-tag-chroma">{copy.chromaLabel}</span>
+        <span className="v2-comparison-tag v2-comparison-tag-final">{copy.finalLabel}</span>
+        {!reducedMotion && <button type="button" className="v2-comparison-toggle" onClick={() => setPaused(value => !value)} aria-label={paused ? copy.play : copy.pause}>{paused ? <Play size={15} /> : <Pause size={15} />}</button>}
+      </div>
+      <figcaption>{copy.comparison}</figcaption>
+    </figure>
+  );
+}
+
+export function HybridProduction({ copy, onCase }: { copy: V2Copy & OdpCopy; onCase: () => void }) {
+  const [activeStage, setActiveStage] = useState(0);
   return (
     <section id="produccion" aria-labelledby="hybrid-title" className="v2-hybrid">
       <StudioReveal className="v2-hybrid-content">
@@ -196,18 +240,39 @@ export function HybridProduction({ copy, onCase }: { copy: V2Copy; onCase: () =>
           <p className="v2-kicker">{copy.caseLabel}</p>
           <h2 id="hybrid-title">{copy.hybridTitle}</h2>
           <p className="v2-hybrid-lead">{copy.hybridText}</p>
+          <div className="v2-odp-partner">
+            <p>{copy.collaboration}</p>
+            <strong>OTRO DÍA<br />PERDIDO<span>.</span></strong>
+            <p>{copy.currentWork}</p>
+          </div>
         </div>
         <div className="v2-case-panel">
-          <div className="v2-case-mark" aria-hidden="true"><Camera size={27} /><span>+</span><Layers3 size={27} /></div>
-          <h3>Cien Viejos 2</h3>
-          <p>{copy.caseText}</p>
-          <button type="button" className="v2-button v2-button-lime" onClick={onCase}>{copy.caseAction}<ArrowUpRight size={18} /></button>
+          <ChromaComparison copy={copy} />
+          <div className="v2-case-caption">
+            <h3>Cien Viejos 2</h3>
+            <p>{copy.caseText}</p>
+            <button type="button" className="v2-button v2-button-dark" onClick={onCase}>{copy.caseAction}<ArrowUpRight size={18} /></button>
+          </div>
         </div>
       </StudioReveal>
       <StudioReveal className="v2-stage-grid">
         {copy.stages.map(([title, detail], index) => {
           const Icon = STAGE_ICONS[index];
-          return <article key={title} className="v2-stage"><Icon size={25} strokeWidth={1.7} /><div><h3>{title}</h3><p>{detail}</p></div></article>;
+          const active = activeStage === index;
+          return (
+            <button key={title} type="button" className={`v2-stage v2-stage-${index} ${active ? 'is-active' : ''}`}
+              aria-expanded={active} aria-controls={`stage-detail-${index}`}
+              onPointerEnter={(event) => { if (event.pointerType === 'mouse') setActiveStage(index); }}
+              onFocus={() => setActiveStage(index)} onClick={() => setActiveStage(index)}>
+              <img src={STAGE_IMAGES[index]} loading="lazy" alt="" aria-hidden="true" />
+              <span className="v2-stage-shade" aria-hidden="true" />
+              <span className="v2-stage-index"><Icon size={22} strokeWidth={1.8} /></span>
+              <span className="v2-stage-copy">
+                <strong>{title}</strong>
+                <span id={`stage-detail-${index}`} hidden={!active}>{detail}</span>
+              </span>
+            </button>
+          );
         })}
       </StudioReveal>
     </section>

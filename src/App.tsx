@@ -1851,10 +1851,13 @@ export default function App() {
       <main className="v2-shell pb-16 sm:pb-24 pt-3 sm:pt-5">
         {activeTab === 'trabajos' ? (
           <>
-            <StudioHero hero={siteCopy.hero} copy={studioCopy} onWork={() => goToPortfolioSection('portfolio')} onProduction={() => goToPortfolioSection('produccion')} />
-            <div className="v2-intro">
+            <StudioHero
+              hero={siteCopy.hero}
+              copy={studioCopy}
+              onWork={() => goToPortfolioSection('portfolio')}
+              onProduction={() => goToPortfolioSection('produccion')}
+              pressSticker={
               <section className="v2-press" aria-label={siteCopy.press.eyebrow}>
-                <img className="v2-press-seal" src="/cacho-classic-seal.webp" alt="" aria-hidden="true" width={900} height={898} decoding="async" />
                 <div className="v2-press-sticker">
                   <div className="v2-press-message">
                     <p>{siteCopy.press.eyebrow}<span aria-hidden="true" /></p>
@@ -1870,6 +1873,10 @@ export default function App() {
                   </div>
                 </div>
               </section>
+              }
+            />
+            <div className="v2-intro">
+              <img className="v2-press-seal" src="/cacho-classic-seal.webp" alt="" aria-hidden="true" width={900} height={898} decoding="async" />
               <StudioManifesto copy={studioCopy} badge={siteCopy.hero.badge} />
             </div>
             {/* Portfolio Feed - Galería cinematográfica curada */}
@@ -1909,7 +1916,7 @@ export default function App() {
             animate={{ opacity: 1, y: 0 }}
             className="v2-about relative mx-auto min-w-0 overflow-x-clip pb-12 sm:pb-20"
           >
-            <div className="overflow-hidden rounded-[1.5rem] border border-black/20 bg-[#E9E6DF] text-black sm:rounded-[2.75rem]">
+            <div className="overflow-hidden rounded-[1.5rem] border border-black/20 v2-paper-surface text-black sm:rounded-[2.75rem]">
               <div className="grid min-w-0 lg:grid-cols-[1.06fr_0.94fr]">
                 <div className="flex min-w-0 flex-col justify-between p-6 sm:min-h-[560px] sm:p-10 lg:p-12">
                   <div className="flex min-w-0 items-center gap-3">
@@ -1941,7 +1948,7 @@ export default function App() {
                     className="absolute inset-0 h-full w-full object-cover opacity-90"
                   />
                   <div className="absolute inset-4 border border-white/35 sm:inset-6" />
-                  <div className="absolute bottom-6 start-6 max-w-[calc(100%-3rem)] rounded-full bg-[#B6F916] px-4 py-2 text-[9px] font-black uppercase tracking-[0.13em] text-black sm:bottom-8 sm:start-8 sm:text-xs sm:tracking-[0.16em]">
+                  <div className="absolute bottom-6 start-6 max-w-[calc(100%-3rem)] rounded-full v2-lime-surface px-4 py-2 text-[9px] font-black uppercase tracking-[0.13em] text-black sm:bottom-8 sm:start-8 sm:text-xs sm:tracking-[0.16em]">
                     {aboutStory.storyEyebrow}
                   </div>
                   <span className="absolute end-7 top-6 text-4xl font-black tracking-tighter text-white/85 sm:end-9 sm:top-8 sm:text-7xl">01</span>
@@ -1983,7 +1990,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="mt-16 overflow-hidden rounded-[1.5rem] border border-black bg-[#B6F916] text-black sm:rounded-[2.75rem]">
+            <div className="mt-16 overflow-hidden rounded-[1.5rem] border border-black v2-lime-surface text-black sm:rounded-[2.75rem]">
               <div className="grid min-w-0 lg:grid-cols-[0.9fr_1.1fr]">
                 <div className="flex min-w-0 flex-col justify-between border-b border-black/25 p-6 sm:min-h-[470px] sm:p-10 lg:border-b-0 lg:border-e lg:p-12">
                   <div className="flex items-center gap-3">
@@ -2012,7 +2019,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="mt-16 grid overflow-hidden rounded-[1.75rem] border border-white/15 bg-zinc-950 lg:grid-cols-[1.05fr_0.95fr]">
+            <div className="mt-16 grid overflow-hidden rounded-[1.75rem] border border-white/15 v2-ink-surface lg:grid-cols-[1.05fr_0.95fr]">
               <div className="relative min-h-[300px] overflow-hidden sm:min-h-[430px]">
                 <img
                   src="https://img.youtube.com/vi/oomjGUHKFlY/maxresdefault.jpg"
@@ -2036,7 +2043,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="mt-16 overflow-hidden rounded-[1.75rem] bg-[#E9E6DF] text-black sm:rounded-[2.25rem]">
+            <div className="mt-16 overflow-hidden rounded-[1.75rem] v2-paper-surface text-black sm:rounded-[2.25rem]">
               <div className="grid gap-6 border-b border-black/20 p-6 sm:p-10 lg:grid-cols-[0.6fr_1.4fr] lg:items-end lg:p-12">
                 <p className="text-[10px] font-black uppercase tracking-[0.2em] text-black/55 sm:text-xs">{aboutStory.capabilitiesEyebrow}</p>
                 <h2 className="text-3xl font-black uppercase leading-[0.9] tracking-[-0.05em] sm:text-5xl lg:text-6xl">{aboutStory.capabilitiesTitle}</h2>
@@ -2090,7 +2097,7 @@ export default function App() {
               {faq.title}
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/60 sm:text-base">{faq.intro}</p>
-            <div className="mt-8 divide-y divide-white/15 rounded-2xl border border-white/15 bg-white/[0.02]">
+            <div className="mt-8 divide-y divide-white/15 rounded-2xl border border-white/15 v2-faq-surface">
               {faq.items.map((item) => (
                 <details key={item.question} className="group px-5 py-5 sm:px-7">
                   <summary className="cursor-pointer list-none pr-8 text-sm font-bold text-white marker:hidden sm:text-base">
@@ -2152,7 +2159,7 @@ export default function App() {
             href="https://wa.me/message/JBNNVGX4UNKBH1"
             target="_blank"
             rel="noreferrer"
-            className={`fixed z-[100] bg-[#25D366] text-white rounded-full shadow-2xl hover:bg-[#1ebe5d] transition-all flex items-center justify-center ${
+            className={`fixed z-[100] v2-whatsapp text-white rounded-full shadow-2xl hover:bg-[#1ebe5d] transition-all flex items-center justify-center ${
               activeIndex !== null 
                 ? 'bottom-24 right-4 w-10 h-10 p-0' // Más chico y más arriba cuando hay video
                 : 'bottom-6 right-6 px-5 py-3 gap-2' // Tamaño normal

@@ -29,8 +29,8 @@ const STUDIO_COPY: Record<string, V2Copy> = {
     hybridTitle: 'Filmamos lo real. Creamos lo imposible.',
     hybridText: 'Integramos rodaje tradicional, dirección creativa y postproducción con IA. Contamos con equipos de filmación y estudio de postproducción para darle escala cinematográfica a cualquier idea.',
     caseLabel: 'Caso destacado · Producción híbrida',
-    caseText: 'Cien Viejos, Parte 2. Rodaje con pantalla verde, escenarios generados y composición digital. En el video mostramos cómo construimos ese universo a partir de una filmación real.',
-    caseAction: 'Ver Cien Viejos 2',
+    caseText: "Las dos partes combinan rodaje real con pantalla verde, escenarios creados con IA y composición digital.",
+    caseAction: "Ver parte 2",
     stages: [['Rodaje', 'Actores, cámara, dirección y pantalla verde.'], ['Postproducción', 'Composición, montaje, VFX, color y sonido.'], ['Inteligencia artificial', 'Personajes, escenarios y mundos visuales a medida.']],
   },
   en: {
@@ -41,8 +41,8 @@ const STUDIO_COPY: Record<string, V2Copy> = {
     hybridTitle: 'We film the real. We create the impossible.',
     hybridText: 'We combine live-action filmmaking, creative direction and AI post-production. Our filming equipment and post-production studio give ideas cinematic scale.',
     caseLabel: 'Featured case · Hybrid production',
-    caseText: 'Cien Viejos, Part 2. Green-screen filming, generated environments and digital compositing. The video shows how we build an entire world from a live-action shoot.',
-    caseAction: 'Watch Cien Viejos 2',
+    caseText: "Both parts combine live-action green-screen filming, AI-generated environments and digital compositing.",
+    caseAction: "Watch part 2",
     stages: [['Live action', 'Actors, camera, direction and green screen.'], ['Post-production', 'Compositing, editing, VFX, color and sound.'], ['Artificial intelligence', 'Custom characters, environments and visual worlds.']],
   },
   pt: {
@@ -52,8 +52,8 @@ const STUDIO_COPY: Record<string, V2Copy> = {
     portfolioTitle: 'Trabalhos', portfolioText: 'Ideias, comerciais, ficção e universos para marcas e agências.',
     hybridTitle: 'Filmamos o real. Criamos o impossível.',
     hybridText: 'Integramos filmagem tradicional, direção criativa e pós-produção com IA. Temos equipamentos de filmagem e estúdio de pós-produção para dar escala cinematográfica às ideias.',
-    caseLabel: 'Projeto em destaque · Produção híbrida', caseText: 'Cien Viejos, Parte 2. Filmagem em chroma key, cenários gerados e composição digital. O vídeo mostra como construímos esse universo a partir de uma filmagem real.',
-    caseAction: 'Ver Cien Viejos 2', stages: [['Filmagem', 'Atores, câmera, direção e chroma key.'], ['Pós-produção', 'Composição, montagem, VFX, cor e som.'], ['Inteligência artificial', 'Personagens, cenários e mundos visuais sob medida.']],
+    caseLabel: 'Projeto em destaque · Produção híbrida', caseText: "As duas partes combinam filmagem real em chroma key, cenários criados com IA e composição digital.",
+    caseAction: "Ver parte 2", stages: [['Filmagem', 'Atores, câmera, direção e chroma key.'], ['Pós-produção', 'Composição, montagem, VFX, cor e som.'], ['Inteligência artificial', 'Personagens, cenários e mundos visuais sob medida.']],
   },
   fr: {
     production: 'Production', seeWork: 'Voir nos projets',
@@ -62,8 +62,8 @@ const STUDIO_COPY: Record<string, V2Copy> = {
     portfolioTitle: 'Nos projets', portfolioText: 'Des idées, des films publicitaires, des fictions et des univers pour les marques et les agences.',
     hybridTitle: 'Nous filmons le réel. Nous créons l’impossible.',
     hybridText: 'Nous réunissons tournage réel, direction créative et postproduction par IA. Notre matériel de tournage et notre studio de postproduction donnent aux idées une dimension cinématographique.',
-    caseLabel: 'Projet phare · Production hybride', caseText: 'Cien Viejos, Partie 2. Tournage sur fond vert, décors générés et composition numérique. Découvrez comment nous construisons tout un univers à partir d’un tournage réel.',
-    caseAction: 'Voir Cien Viejos 2', stages: [['Tournage', 'Acteurs, caméra, direction et fond vert.'], ['Postproduction', 'Composition, montage, VFX, couleur et son.'], ['Intelligence artificielle', 'Personnages, décors et univers visuels sur mesure.']],
+    caseLabel: 'Projet phare · Production hybride', caseText: "Les deux parties associent tournage réel sur fond vert, décors créés par IA et composition numérique.",
+    caseAction: "Voir partie 2", stages: [['Tournage', 'Acteurs, caméra, direction et fond vert.'], ['Postproduction', 'Composition, montage, VFX, couleur et son.'], ['Intelligence artificielle', 'Personnages, décors et univers visuels sur mesure.']],
   },
   zh: {
     production: '制作', seeWork: '查看作品',
@@ -72,8 +72,8 @@ const STUDIO_COPY: Record<string, V2Copy> = {
     portfolioTitle: '作品', portfolioText: '为品牌和代理商打造创意、广告、故事和视觉世界。',
     hybridTitle: '拍摄真实。创造不可能。',
     hybridText: '我们结合真人拍摄、创意指导与 AI 后期制作。拍摄设备和后期制作工作室让创意拥有电影级规模。',
-    caseLabel: '精选案例 · 混合制作', caseText: 'Cien Viejos 第二部：绿幕拍摄、生成式场景和数字合成。视频展示我们如何从真实拍摄构建完整世界。',
-    caseAction: '观看 Cien Viejos 2', stages: [['真人拍摄', '演员、摄影、导演和绿幕。'], ['后期制作', '合成、剪辑、视觉特效、调色和声音。'], ['人工智能', '定制角色、场景和视觉世界。']],
+    caseLabel: '精选案例 · 混合制作', caseText: "两部作品都将真人绿幕拍摄、AI 生成场景与数字合成相结合。",
+    caseAction: "观看第二部", stages: [['真人拍摄', '演员、摄影、导演和绿幕。'], ['后期制作', '合成、剪辑、视觉特效、调色和声音。'], ['人工智能', '定制角色、场景和视觉世界。']],
   },
   hi: {
     production: 'प्रोडक्शन', seeWork: 'हमारा काम देखें',
@@ -82,8 +82,8 @@ const STUDIO_COPY: Record<string, V2Copy> = {
     portfolioTitle: 'हमारा काम', portfolioText: 'ब्रांडों और एजेंसियों के लिए विचार, विज्ञापन, कहानियाँ और नए संसार।',
     hybridTitle: 'हम वास्तविकता फिल्माते हैं। असंभव रचते हैं।',
     hybridText: 'हम वास्तविक शूटिंग, रचनात्मक निर्देशन और AI पोस्ट-प्रोडक्शन को जोड़ते हैं। हमारे फिल्मांकन उपकरण और पोस्ट-प्रोडक्शन स्टूडियो विचारों को सिनेमाई आकार देते हैं।',
-    caseLabel: 'विशेष प्रोजेक्ट · हाइब्रिड प्रोडक्शन', caseText: 'Cien Viejos, भाग 2। ग्रीन स्क्रीन पर शूटिंग, निर्मित परिवेश और डिजिटल कंपोज़िटिंग। वीडियो दिखाता है कि वास्तविक शूट से हम पूरा संसार कैसे रचते हैं।',
-    caseAction: 'Cien Viejos 2 देखें', stages: [['शूटिंग', 'कलाकार, कैमरा, निर्देशन और ग्रीन स्क्रीन।'], ['पोस्ट-प्रोडक्शन', 'कंपोज़िटिंग, संपादन, VFX, रंग और ध्वनि।'], ['कृत्रिम बुद्धिमत्ता', 'विशेष किरदार, परिवेश और दृश्य संसार।']],
+    caseLabel: 'विशेष प्रोजेक्ट · हाइब्रिड प्रोडक्शन', caseText: "दोनों भागों में वास्तविक ग्रीन स्क्रीन शूटिंग, AI से निर्मित परिवेश और डिजिटल कंपोज़िटिंग शामिल हैं।",
+    caseAction: "भाग 2 देखें", stages: [['शूटिंग', 'कलाकार, कैमरा, निर्देशन और ग्रीन स्क्रीन।'], ['पोस्ट-प्रोडक्शन', 'कंपोज़िटिंग, संपादन, VFX, रंग और ध्वनि।'], ['कृत्रिम बुद्धिमत्ता', 'विशेष किरदार, परिवेश और दृश्य संसार।']],
   },
   ar: {
     production: 'الإنتاج', seeWork: 'شاهد أعمالنا',
@@ -92,8 +92,8 @@ const STUDIO_COPY: Record<string, V2Copy> = {
     portfolioTitle: 'أعمالنا', portfolioText: 'أفكار وإعلانات وأعمال خيالية وعوالم إبداعية للعلامات التجارية والوكالات.',
     hybridTitle: 'نصوّر الواقع. ونبتكر المستحيل.',
     hybridText: 'نجمع التصوير الحقيقي والإخراج الإبداعي وما بعد الإنتاج بالذكاء الاصطناعي. تمنح معدات التصوير واستوديو ما بعد الإنتاج أفكارنا بعدًا سينمائيًا.',
-    caseLabel: 'مشروع مميز · إنتاج هجين', caseText: 'Cien Viejos، الجزء الثاني. تصوير بالشاشة الخضراء وبيئات مولّدة وتركيب رقمي. يوضح الفيديو كيف نبني عالمًا كاملًا انطلاقًا من تصوير حقيقي.',
-    caseAction: 'شاهد Cien Viejos 2', stages: [['التصوير', 'ممثلون وكاميرا وإخراج وشاشة خضراء.'], ['ما بعد الإنتاج', 'تركيب ومونتاج ومؤثرات بصرية وألوان وصوت.'], ['الذكاء الاصطناعي', 'شخصيات وبيئات وعوالم بصرية مصممة خصيصًا.']],
+    caseLabel: 'مشروع مميز · إنتاج هجين', caseText: "يجمع الجزآن التصوير الحقيقي بالشاشة الخضراء والبيئات المولّدة بالذكاء الاصطناعي والتركيب الرقمي.",
+    caseAction: "شاهد الجزء الثاني", stages: [['التصوير', 'ممثلون وكاميرا وإخراج وشاشة خضراء.'], ['ما بعد الإنتاج', 'تركيب ومونتاج ومؤثرات بصرية وألوان وصوت.'], ['الذكاء الاصطناعي', 'شخصيات وبيئات وعوالم بصرية مصممة خصيصًا.']],
   },
   bn: {
     production: 'প্রোডাকশন', seeWork: 'আমাদের কাজ দেখুন',
@@ -102,8 +102,8 @@ const STUDIO_COPY: Record<string, V2Copy> = {
     portfolioTitle: 'আমাদের কাজ', portfolioText: 'ব্র্যান্ড ও এজেন্সির জন্য ধারণা, বিজ্ঞাপন, কল্পকাহিনি ও নতুন জগৎ।',
     hybridTitle: 'বাস্তবকে ধারণ করি। অসম্ভবকে সৃষ্টি করি।',
     hybridText: 'বাস্তব শুটিং, সৃজনশীল পরিচালনা এবং AI পোস্ট-প্রোডাকশনকে একত্র করি। আমাদের শুটিং সরঞ্জাম ও পোস্ট-প্রোডাকশন স্টুডিও ধারণাকে চলচ্চিত্রের মাত্রা দেয়।',
-    caseLabel: 'বিশেষ প্রকল্প · হাইব্রিড প্রোডাকশন', caseText: 'Cien Viejos, দ্বিতীয় অংশ। গ্রিন স্ক্রিনে শুটিং, তৈরি করা পরিবেশ ও ডিজিটাল কম্পোজিটিং। ভিডিওটি দেখায় কীভাবে বাস্তব শুট থেকে একটি সম্পূর্ণ জগৎ তৈরি করি।',
-    caseAction: 'Cien Viejos 2 দেখুন', stages: [['শুটিং', 'অভিনেতা, ক্যামেরা, পরিচালনা ও গ্রিন স্ক্রিন।'], ['পোস্ট-প্রোডাকশন', 'কম্পোজিটিং, সম্পাদনা, VFX, রং ও শব্দ।'], ['কৃত্রিম বুদ্ধিমত্তা', 'বিশেষ চরিত্র, পরিবেশ ও দৃশ্যজগৎ।']],
+    caseLabel: 'বিশেষ প্রকল্প · হাইব্রিড প্রোডাকশন', caseText: "দুটি অংশেই বাস্তব গ্রিন স্ক্রিন শুটিং, AI-তৈরি পরিবেশ ও ডিজিটাল কম্পোজিটিং একত্র করা হয়েছে।",
+    caseAction: "দ্বিতীয় অংশ দেখুন", stages: [['শুটিং', 'অভিনেতা, ক্যামেরা, পরিচালনা ও গ্রিন স্ক্রিন।'], ['পোস্ট-প্রোডাকশন', 'কম্পোজিটিং, সম্পাদনা, VFX, রং ও শব্দ।'], ['কৃত্রিম বুদ্ধিমত্তা', 'বিশেষ চরিত্র, পরিবেশ ও দৃশ্যজগৎ।']],
   },
   ru: {
     production: 'Производство', seeWork: 'Смотреть работы',
@@ -112,8 +112,8 @@ const STUDIO_COPY: Record<string, V2Copy> = {
     portfolioTitle: 'Наши работы', portfolioText: 'Идеи, реклама, художественные фильмы и миры для брендов и агентств.',
     hybridTitle: 'Снимаем реальное. Создаём невозможное.',
     hybridText: 'Мы объединяем реальные съёмки, творческую режиссуру и постпродакшн с ИИ. Съёмочное оборудование и студия постпродакшна придают идеям кинематографический масштаб.',
-    caseLabel: 'Избранный проект · Гибридное производство', caseText: 'Cien Viejos, часть 2. Съёмки на зелёном фоне, сгенерированные декорации и цифровая композиция. Видео показывает, как мы создаём целый мир из реальной съёмки.',
-    caseAction: 'Смотреть Cien Viejos 2', stages: [['Съёмка', 'Актёры, камера, режиссура и зелёный фон.'], ['Постпродакшн', 'Композиция, монтаж, VFX, цвет и звук.'], ['Искусственный интеллект', 'Персонажи, декорации и визуальные миры на заказ.']],
+    caseLabel: 'Избранный проект · Гибридное производство', caseText: "Обе части сочетают реальные съёмки на зелёном фоне, созданные ИИ декорации и цифровой композитинг.",
+    caseAction: "Смотреть часть 2", stages: [['Съёмка', 'Актёры, камера, режиссура и зелёный фон.'], ['Постпродакшн', 'Композиция, монтаж, VFX, цвет и звук.'], ['Искусственный интеллект', 'Персонажи, декорации и визуальные миры на заказ.']],
   },
   id: {
     production: 'Produksi', seeWork: 'Lihat karya',
@@ -122,8 +122,8 @@ const STUDIO_COPY: Record<string, V2Copy> = {
     portfolioTitle: 'Karya kami', portfolioText: 'Ide, iklan, fiksi, dan dunia visual untuk merek serta agensi.',
     hybridTitle: 'Kami merekam yang nyata. Menciptakan yang mustahil.',
     hybridText: 'Kami menggabungkan pengambilan gambar nyata, arahan kreatif, dan pascaproduksi AI. Peralatan syuting dan studio pascaproduksi kami memberikan skala sinematik pada ide.',
-    caseLabel: 'Proyek unggulan · Produksi hibrida', caseText: 'Cien Viejos, Bagian 2. Syuting layar hijau, lingkungan generatif, dan komposit digital. Video ini menunjukkan bagaimana kami membangun dunia dari pengambilan gambar nyata.',
-    caseAction: 'Tonton Cien Viejos 2', stages: [['Syuting', 'Aktor, kamera, arahan, dan layar hijau.'], ['Pascaproduksi', 'Komposit, penyuntingan, VFX, warna dan suara.'], ['Kecerdasan buatan', 'Karakter, lingkungan dan dunia visual khusus.']],
+    caseLabel: 'Proyek unggulan · Produksi hibrida', caseText: "Kedua bagian memadukan syuting nyata dengan layar hijau, lingkungan buatan AI, dan komposit digital.",
+    caseAction: "Tonton bagian 2", stages: [['Syuting', 'Aktor, kamera, arahan, dan layar hijau.'], ['Pascaproduksi', 'Komposit, penyuntingan, VFX, warna dan suara.'], ['Kecerdasan buatan', 'Karakter, lingkungan dan dunia visual khusus.']],
   },
 };
 
@@ -150,8 +150,22 @@ const ODP_COPY: Record<string, OdpCopy> = {
   id: { collaboration: 'Kolaborasi saat ini', currentWork: 'Saat ini kami bekerja untuk OTRO DÍA PERDIDO, acara Mario Pergolini di eltrece, dalam produksi hibrida. Kami menggabungkan syuting nyata dengan AI dalam pascaproduksi.', comparison: 'Rekonstruksi visual layar hijau dari frame Cien Viejos 2.', chromaLabel: 'Layar hijau · rekonstruksi', finalLabel: 'Pascaproduksi + AI', pause: 'Jeda perbandingan', play: 'Putar perbandingan' },
 };
 
+type FeaturedCopy = { hybridBadge: string; watchPartOne: string; egresanLabel: string; egresanText: string; egresanAction: string };
+const FEATURED_COPY: Record<string, FeaturedCopy> = {
+  es: {"hybridBadge": "HÍBRIDO", "watchPartOne": "Ver parte 1", "egresanLabel": "Caso destacado · Tráiler", "egresanText": "Tráiler realizado para OTRO DÍA PERDIDO, el programa de Mario Pergolini en eltrece.", "egresanAction": "Ver tráiler"},
+  en: {"hybridBadge": "HYBRID", "watchPartOne": "Watch part 1", "egresanLabel": "Featured case · Trailer", "egresanText": "Trailer produced for OTRO DÍA PERDIDO, Mario Pergolini’s show on eltrece.", "egresanAction": "Watch trailer"},
+  pt: {"hybridBadge": "HÍBRIDO", "watchPartOne": "Ver parte 1", "egresanLabel": "Projeto em destaque · Trailer", "egresanText": "Trailer realizado para OTRO DÍA PERDIDO, o programa de Mario Pergolini no eltrece.", "egresanAction": "Ver trailer"},
+  fr: {"hybridBadge": "HYBRIDE", "watchPartOne": "Voir partie 1", "egresanLabel": "Projet phare · Bande-annonce", "egresanText": "Bande-annonce réalisée pour OTRO DÍA PERDIDO, l’émission de Mario Pergolini sur eltrece.", "egresanAction": "Voir la bande-annonce"},
+  zh: {"hybridBadge": "混合制作", "watchPartOne": "观看第一部", "egresanLabel": "精选案例 · 预告片", "egresanText": "为 eltrece 的 Mario Pergolini 节目 OTRO DÍA PERDIDO 制作的预告片。", "egresanAction": "观看预告片"},
+  hi: {"hybridBadge": "हाइब्रिड", "watchPartOne": "भाग 1 देखें", "egresanLabel": "विशेष प्रोजेक्ट · ट्रेलर", "egresanText": "eltrece पर Mario Pergolini के कार्यक्रम OTRO DÍA PERDIDO के लिए बनाया गया ट्रेलर।", "egresanAction": "ट्रेलर देखें"},
+  ar: {"hybridBadge": "هجين", "watchPartOne": "شاهد الجزء الأول", "egresanLabel": "مشروع مميز · إعلان تشويقي", "egresanText": "إعلان تشويقي لبرنامج OTRO DÍA PERDIDO الذي يقدمه Mario Pergolini على eltrece.", "egresanAction": "شاهد الإعلان"},
+  bn: {"hybridBadge": "হাইব্রিড", "watchPartOne": "প্রথম অংশ দেখুন", "egresanLabel": "বিশেষ প্রকল্প · ট্রেলার", "egresanText": "eltrece-তে Mario Pergolini-এর OTRO DÍA PERDIDO অনুষ্ঠানের জন্য তৈরি ট্রেলার।", "egresanAction": "ট্রেলার দেখুন"},
+  ru: {"hybridBadge": "ГИБРИД", "watchPartOne": "Смотреть часть 1", "egresanLabel": "Избранный проект · Трейлер", "egresanText": "Трейлер для OTRO DÍA PERDIDO, программы Марио Перголини на eltrece.", "egresanAction": "Смотреть трейлер"},
+  id: {"hybridBadge": "HIBRIDA", "watchPartOne": "Tonton bagian 1", "egresanLabel": "Proyek unggulan · Trailer", "egresanText": "Trailer untuk OTRO DÍA PERDIDO, acara Mario Pergolini di eltrece.", "egresanAction": "Tonton trailer"},
+};
+
 export function getStudioCopy(language: string) {
-  return { ...(STUDIO_COPY[language] || STUDIO_COPY.en), ...(ODP_COPY[language] || ODP_COPY.en) };
+  return { ...(STUDIO_COPY[language] || STUDIO_COPY.en), ...(ODP_COPY[language] || ODP_COPY.en), ...(FEATURED_COPY[language] || FEATURED_COPY.en) };
 }
 
 export function StudioReveal({ children, className }: { children: ReactNode; className?: string }) {
@@ -233,13 +247,14 @@ function ChromaComparison({ copy }: { copy: OdpCopy }) {
   );
 }
 
-export function HybridProduction({ copy, onCase }: { copy: V2Copy & OdpCopy; onCase: () => void }) {
+export function HybridProduction({ copy, onCase, onPartOne }: { copy: V2Copy & OdpCopy & FeaturedCopy; onCase: () => void; onPartOne: () => void }) {
   const [activeStage, setActiveStage] = useState(0);
   return (
     <section id="produccion" aria-labelledby="hybrid-title" className="v2-hybrid">
       <StudioReveal className="v2-hybrid-content">
         <div>
           <p className="v2-kicker">{copy.caseLabel}</p>
+          <span className="v2-hybrid-badge">{copy.hybridBadge}</span>
           <h2 id="hybrid-title">{copy.hybridTitle}</h2>
           <p className="v2-hybrid-lead">{copy.hybridText}</p>
           <div className="v2-odp-partner">
@@ -251,9 +266,12 @@ export function HybridProduction({ copy, onCase }: { copy: V2Copy & OdpCopy; onC
         <div className="v2-case-panel">
           <ChromaComparison copy={copy} />
           <div className="v2-case-caption">
-            <h3>Cien Viejos 2</h3>
+            <h3>Cien Viejos</h3>
             <p>{copy.caseText}</p>
-            <button type="button" className="v2-button v2-button-dark" onClick={onCase}>{copy.caseAction}<ArrowUpRight size={18} /></button>
+            <div className="v2-case-actions">
+              <button type="button" className="v2-button v2-button-dark" onClick={onPartOne}>{copy.watchPartOne}<ArrowUpRight size={15} /></button>
+              <button type="button" className="v2-button v2-button-dark" onClick={onCase}>{copy.caseAction}<ArrowUpRight size={15} /></button>
+            </div>
           </div>
         </div>
       </StudioReveal>
@@ -276,6 +294,23 @@ export function HybridProduction({ copy, onCase }: { copy: V2Copy & OdpCopy; onC
             </button>
           );
         })}
+      </StudioReveal>
+    </section>
+  );
+}
+
+
+export function EgresanCase({ copy, onTrailer }: { copy: FeaturedCopy; onTrailer: () => void }) {
+  return (
+    <section className="v2-egresan-case" aria-labelledby="egresan-title">
+      <StudioReveal className="v2-egresan-content">
+        <p className="v2-kicker">{copy.egresanLabel}</p>
+        <div className="v2-egresan-title-block">
+          <span className="v2-egresan-credit">OTRO DÍA PERDIDO · ELTRECE</span>
+          <h2 id="egresan-title">EGRESAN<span>.</span></h2>
+          <p>{copy.egresanText}</p>
+        </div>
+        <button type="button" className="v2-button v2-button-dark" onClick={onTrailer}>{copy.egresanAction}<ArrowUpRight size={18} /></button>
       </StudioReveal>
     </section>
   );

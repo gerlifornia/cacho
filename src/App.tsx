@@ -8,7 +8,7 @@ import { Instagram, MessageCircle, Flame, X, ChevronLeft, ChevronRight, Globe, A
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import YouTube from 'react-youtube';
 import { latestPortfolio, latestPortfolioRows } from './latestPortfolio';
-import { getStudioCopy, HybridProduction, StudioHero, StudioManifesto, StudioReveal } from './StudioV2';
+import { getStudioCopy, HybridProduction, EgresanCase, StudioHero, StudioManifesto, StudioReveal } from './StudioV2';
 
 const CLARIN_LOGO_SRC = 'https://upload.wikimedia.org/wikipedia/commons/7/73/Clar%C3%ADn_logo.svg';
 const INFOBAE_LOGO_SRC = 'https://upload.wikimedia.org/wikipedia/commons/2/22/Infobae_logo.svg';
@@ -1368,7 +1368,7 @@ const PortfolioVideoCard = React.memo(function PortfolioVideoCard({
       aria-label={`${galleryCopy.openVideo}: ${title}`}
       className={`v2-card group relative block w-full touch-manipulation cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-zinc-950 outline-none transition-[border-color,transform] duration-500 hover:border-[#B6F916]/70 focus-visible:border-[#B6F916] focus-visible:ring-2 focus-visible:ring-[#B6F916]/60 sm:rounded-2xl ${
         video.isShort ? 'aspect-[9/16]' : 'aspect-video'
-      } ${isFeatured ? 'lg:col-span-2' : ''} ${video.id === 'Gbry0g5XvVQ' ? 'v2-card-odp' : ''}`}
+      } ${isFeatured ? 'lg:col-span-2' : ''} ${['Gbry0g5XvVQ','T6Oy4ya40LM'].includes(video.id) ? 'v2-card-odp' : ''}`}
       onClick={(event) => {
         event.preventDefault();
         openVideo();
@@ -1927,26 +1927,32 @@ export default function App() {
                 <p>{studioCopy.portfolioText}</p>
               </StudioReveal>
               <div className="v2-video-feed">
-                {portfolioRows.map((row, rowIndex) => (
-                  <React.Fragment key={row[0].video.id}>
-                    <div className="v2-video-row" data-columns={row.length}>
-                      {row.map(({ video, index }) => (
-                        <PortfolioVideoCard
-                          key={video.id}
-                          video={video}
-                          index={index}
-                          position={displayPosition.get(video.id) ?? index}
-                          currentLang={currentLang}
-                          galleryCopy={siteCopy.gallery}
-                          isFeatured={row.length === 1}
-                          previewsEnabled={activeIndex === null}
-                          onOpen={openVideo}
-                        />
-                      ))}
-                    </div>
-                    {rowIndex === 0 && <HybridProduction copy={studioCopy} onCase={() => openVideo(portfolioOrder[0].index)} />}
-                  </React.Fragment>
-                ))}
+                {portfolioRows.map((row, rowIndex) => {
+                  const renderCard = ({ video, index }: (typeof portfolioOrder)[number]) => (
+                    <PortfolioVideoCard
+                      key={video.id}
+                      video={video}
+                      index={index}
+                      position={displayPosition.get(video.id) ?? index}
+                      currentLang={currentLang}
+                      galleryCopy={siteCopy.gallery}
+                      isFeatured={row.length === 1}
+                      previewsEnabled={activeIndex === null}
+                      onOpen={openVideo}
+                    />
+                  );
+                  if (rowIndex === 0 && row.length === 2 && row[0].video.id === 'Gbry0g5XvVQ' && row[1].video.id === 'aH5wEMmTs84') {
+                    return (
+                      <div key="featured-production" className="v2-feature-grid">
+                        <div className="v2-feature-video v2-feature-cien">{renderCard(row[0])}</div>
+                        <HybridProduction copy={studioCopy} onCase={() => openVideo(row[0].index)} onPartOne={() => { const firstPart = findVideo('T6Oy4ya40LM'); if (firstPart) openVideo(firstPart.index); }} />
+                        <EgresanCase copy={studioCopy} onTrailer={() => openVideo(row[1].index)} />
+                        <div className="v2-feature-video v2-feature-egresan">{renderCard(row[1])}</div>
+                      </div>
+                    );
+                  }
+                  return <div key={row[0].video.id} className="v2-video-row" data-columns={row.length}>{row.map(renderCard)}</div>;
+                })}
               </div>
             </section>
           </>

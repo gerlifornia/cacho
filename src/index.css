@@ -270,3 +270,74 @@ html[lang="zh"] .v2-hero-title, html[lang="hi"] .v2-hero-title, html[lang="bn"] 
   .v2-button { transition: none; }
   .v2-button:hover { transform: none; }
 }
+
+/* Paired editorial cases: video + hybrid production, then the mirrored trailer. */
+:root { --studio-gradient-sticker: linear-gradient(145deg,#ff9ed3 0%,#ff49ad 31%,#ff0571 73%,#e90070 100%); }
+.v2-press-sticker, .v2-case-panel { background: var(--studio-gradient-sticker); }
+.v2-card-odp { border-color: var(--studio-pink); box-shadow: 0 0 0 3px var(--studio-pink); }
+.v2-card-odp:hover { border-color: #ff9ed3; box-shadow: 0 0 0 3px #ff49ad; }
+.v2-feature-grid { grid-column: 1/-1; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(12px,1.35vw,24px); align-items: center; }
+.v2-feature-grid > * { min-width: 0; }
+.v2-feature-cien { grid-column: 1; grid-row: 1; }
+.v2-feature-egresan { grid-column: 2; grid-row: 2; }
+.v2-feature-grid .v2-hybrid { grid-column: 2; grid-row: 1; margin: 0; border-color: #ff05715c; border-radius: 22px; }
+.v2-feature-grid .v2-hybrid-content { grid-template-columns: minmax(0,.94fr) minmax(0,1.06fr); align-items: start; gap: clamp(12px,1.3vw,22px); padding: clamp(16px,1.6vw,28px); }
+.v2-hybrid-badge { display: inline-flex; align-items: center; margin-top: 10px; padding: 6px 12px; border-radius: 8px; background: var(--studio-gradient-sticker); color: #160711; font: 900 clamp(17px,1.9vw,30px)/1 var(--studio-display); letter-spacing: -.035em; }
+.v2-feature-grid .v2-hybrid h2 { font-size: clamp(23px,2.5vw,45px); line-height: .97; margin-top: 12px; }
+.v2-feature-grid .v2-hybrid-lead { font-size: clamp(12px,.93vw,16px); margin-top: 10px; line-height: 1.45; }
+.v2-feature-grid .v2-odp-partner { padding: clamp(12px,1.2vw,20px); border-radius: 12px; margin-top: 14px; }
+.v2-feature-grid .v2-odp-partner strong { font-size: clamp(22px,2.65vw,43px); margin: 8px 0 11px; }
+.v2-feature-grid .v2-odp-partner > p:first-child { font-size: 9px; }
+.v2-feature-grid .v2-odp-partner > p:last-child { font-size: clamp(11px,.9vw,15px); line-height: 1.4; }
+.v2-feature-grid .v2-case-panel { border-radius: 13px; padding: 7px; color: #160711; }
+.v2-feature-grid .v2-case-caption { padding: clamp(10px,1.1vw,19px) 5px 6px; }
+.v2-feature-grid .v2-case-panel h3 { font-size: clamp(24px,2.25vw,40px); }
+.v2-feature-grid .v2-case-caption p { color: #260612; font-size: clamp(12px,.9vw,15px); line-height: 1.45; margin: 8px 0 12px; }
+.v2-feature-grid .v2-comparison figcaption { color: #260612; font-size: 9px; }
+.v2-feature-grid .v2-comparison-tag { font-size: clamp(7px,.59vw,11px); padding: 4px 5px; top: 5px; }
+.v2-feature-grid .v2-comparison-tag-chroma { left: 5px; }
+.v2-feature-grid .v2-comparison-tag-final { right: 5px; color: #ff9ed3; }
+.v2-case-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.v2-case-actions .v2-button { flex: 1 1 100px; min-height: 33px; padding: 7px 9px; font-size: 11px; gap: 5px; color: #ff9ed3; }
+.v2-feature-grid .v2-stage-grid { padding: 0 clamp(16px,1.6vw,28px) clamp(16px,1.6vw,28px); gap: 6px; }
+.v2-feature-grid .v2-stage { min-height: clamp(100px,8.5vw,152px); padding: 9px; border-radius: 10px; }
+.v2-feature-grid .v2-stage.is-active { flex: 2.1 1 0; }
+.v2-feature-grid .v2-stage-index { top: 7px; inset-inline-start: 7px; width: 27px; height: 27px; }
+.v2-feature-grid .v2-stage-index svg { width: 16px; height: 16px; }
+.v2-feature-grid .v2-stage-copy strong { font-size: clamp(12px,1.1vw,18px); }
+.v2-feature-grid .v2-stage-copy > span { font-size: clamp(10px,.86vw,14px); margin-top: 4px; }
+.v2-egresan-case { grid-column: 1; grid-row: 2; min-width: 0; min-height: 100%; display: flex; align-items: center; background: linear-gradient(135deg,#83ffe3,#1cedae 50%,#08bfc6); color: #071913; border-radius: 22px; padding: clamp(24px,3vw,54px); }
+.v2-egresan-content { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(20px,3vw,45px); }
+.v2-egresan-case .v2-kicker { color: #0d382b; }
+.v2-egresan-credit { font-size: 10px; letter-spacing: .13em; font-weight: 850; }
+.v2-egresan-case h2 { font: 900 clamp(45px,5.1vw,88px)/.86 var(--studio-display); letter-spacing: -.055em; margin: 8px 0 17px; overflow-wrap: anywhere; }
+.v2-egresan-case h2 span { color: var(--studio-pink); }
+.v2-egresan-case p:not(.v2-kicker) { max-width: 600px; color: #123a30; font-size: clamp(14px,1.3vw,22px); line-height: 1.45; }
+@media (min-width: 768px) and (max-width: 1100px) {
+  .v2-feature-cien { grid-column: 1; grid-row: 1; }
+  .v2-feature-egresan { grid-column: 2; grid-row: 1; }
+  .v2-feature-grid .v2-hybrid { grid-column: 1/-1; grid-row: 2; }
+  .v2-egresan-case { grid-column: 1/-1; grid-row: 3; }
+  .v2-feature-grid .v2-hybrid h2 { font-size: 32px; }
+  .v2-feature-grid .v2-stage { min-height: 115px; }
+  .v2-feature-grid .v2-odp-partner strong { font-size: 34px; }
+}
+@media (max-width: 767px) {
+  /* The first two thumbnails retain precisely the ordinary mobile tile size. */
+  .v2-feature-grid { align-items: stretch; gap: 10px; }
+  .v2-feature-cien { grid-column: 1; grid-row: 1; }
+  .v2-feature-egresan { grid-column: 2; grid-row: 1; }
+  .v2-feature-grid .v2-hybrid { grid-column: 1/-1; grid-row: 2; }
+  .v2-egresan-case { grid-column: 1/-1; grid-row: 3; padding: 23px; }
+  .v2-feature-grid .v2-hybrid-content { grid-template-columns: minmax(0,1fr); gap: 16px; padding: 18px; }
+  .v2-feature-grid .v2-hybrid h2 { font-size: clamp(29px,7vw,40px); }
+  .v2-feature-grid .v2-hybrid-lead, .v2-feature-grid .v2-odp-partner > p:last-child, .v2-feature-grid .v2-case-caption p { font-size: 14px; }
+  .v2-feature-grid .v2-odp-partner strong { font-size: 42px; }
+  .v2-feature-grid .v2-case-panel h3 { font-size: 32px; }
+  .v2-feature-grid .v2-stage-grid { padding: 0 18px 18px; }
+  .v2-feature-grid .v2-stage { padding: 12px 12px 12px 50px; min-height: 64px; align-items: center; flex: none; }
+  .v2-feature-grid .v2-stage.is-active { flex: none; min-height: 150px; align-items: end; padding: 12px; }
+  .v2-feature-grid .v2-stage-copy strong { font-size: 16px; }
+  .v2-feature-grid .v2-stage-copy > span { font-size: 12px; }
+  .v2-feature-grid .v2-stage:not(.is-active) .v2-stage-index { top: 50%; transform: translateY(-50%); }
+}

@@ -1945,7 +1945,7 @@ export default function App() {
                     return (
                       <div key="featured-production" className="v2-feature-grid">
                         <div className="v2-feature-video v2-feature-cien">{renderCard(row[0])}</div>
-                        <HybridProduction copy={studioCopy} onCase={() => openVideo(row[0].index)} onPartOne={() => { const firstPart = findVideo('T6Oy4ya40LM'); if (firstPart) openVideo(firstPart.index); }} />
+                        <HybridProduction copy={studioCopy} />
                         <EgresanCase copy={studioCopy} onTrailer={() => openVideo(row[1].index)} />
                         <div className="v2-feature-video v2-feature-egresan">{renderCard(row[1])}</div>
                       </div>

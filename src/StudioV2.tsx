@@ -1,7 +1,7 @@
-import { motion, useReducedMotion } from 'motion/react';
-import { ArrowDown, ArrowUpRight, Camera, Clapperboard, Layers3, Pause, Play } from 'lucide-react';
-import { useState } from 'react';
-import type { ReactNode } from 'react';
+import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform } from 'motion/react';
+import { ArrowDown, ArrowUpRight, ChevronsLeftRight, Pause, Play } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react';
 
 type V2Copy = {
   production: string;
@@ -226,18 +226,71 @@ export function StudioManifesto({ copy, badge }: { copy: V2Copy; badge: string }
   );
 }
 
-const STAGE_ICONS = [Camera, Clapperboard, Layers3];
-const STAGE_IMAGES = ['/mario-odp-chroma.webp', '/mario-odp-final.webp', '/studio-ai-stage.webp'];
-
 function ChromaComparison({ copy }: { copy: OdpCopy }) {
   const reducedMotion = useReducedMotion();
   const [paused, setPaused] = useState(false);
+  const [pointerActive, setPointerActive] = useState(false);
+  const [keyboardActive, setKeyboardActive] = useState(false);
+  const position = useMotionValue(50);
+  const clipPath = useTransform(position, value => `inset(0 ${100 - value}% 0 0)`);
+  const dividerLeft = useTransform(position, value => `${value}%`);
+  const handle = useRef<HTMLDivElement>(null);
+  useMotionValueEvent(position, 'change', value => {
+    handle.current?.setAttribute('aria-valuenow', String(Math.round(value)));
+  });
+
+  useEffect(() => {
+    if (paused || reducedMotion || pointerActive || keyboardActive) return;
+    // Return smoothly from the visitor's chosen split, then restart the loop.
+    let cancelled = false;
+    const approach = animate(position, 0, { duration: Math.max(.2, position.get() / 85), ease: 'easeInOut' });
+    let loop: ReturnType<typeof animate> | undefined;
+    void approach.then(() => {
+      if (!cancelled) loop = animate(position, [0, 0, 100, 100, 0], {
+        duration: 7, times: [0, .12, .44, .58, 1], repeat: Infinity, ease: 'easeInOut',
+      });
+    });
+    return () => { cancelled = true; approach.stop(); loop?.stop(); };
+  }, [position, paused, reducedMotion, pointerActive, keyboardActive]);
+
+  const moveDivider = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    position.stop();
+    setPointerActive(true);
+    position.set(Math.max(0, Math.min(100, (event.clientX - bounds.left) / bounds.width * 100)));
+  };
+
   return (
     <figure className="v2-comparison">
-      <div className={`v2-comparison-visual ${paused || reducedMotion ? 'is-paused' : ''}`}>
-        <img className="v2-comparison-final" src="/mario-odp-final.webp" width="1280" height="720" loading="lazy" alt="Mario Pergolini · Cien Viejos 2" />
-        <img className="v2-comparison-chroma" src="/mario-odp-chroma.webp" width="1280" height="720" loading="lazy" alt="" aria-hidden="true" />
-        <div className="v2-comparison-divider" aria-hidden="true" />
+      <div className="v2-comparison-visual"
+        onPointerEnter={event => { if (event.pointerType === 'mouse') moveDivider(event); }}
+        onPointerMove={event => { if (event.pointerType === 'mouse' || event.currentTarget.hasPointerCapture(event.pointerId)) moveDivider(event); }}
+        onPointerLeave={event => { if (!event.currentTarget.hasPointerCapture(event.pointerId)) setPointerActive(false); }}
+        onPointerDown={event => {
+          if (event.pointerType !== 'mouse' && !(event.target as HTMLElement).closest('button')) {
+            event.currentTarget.setPointerCapture(event.pointerId);
+            moveDivider(event);
+          }
+        }}
+        onPointerUp={event => { if (event.pointerType !== 'mouse') setPointerActive(false); }}
+        onPointerCancel={() => setPointerActive(false)}
+        onLostPointerCapture={() => setPointerActive(false)}>
+        <img className="v2-comparison-final" src="/mario-odp-final.webp" width="1280" height="720" loading="lazy" alt="Mario Pergolini · Cien Viejos 2" draggable={false} />
+        <motion.img className="v2-comparison-chroma" style={{ clipPath }} src="/mario-odp-chroma.webp" width="1280" height="720" loading="lazy" alt="" aria-hidden="true" draggable={false} />
+        <motion.div ref={handle} className="v2-comparison-divider" style={{ left: dividerLeft }} role="slider" tabIndex={0}
+          aria-label={`${copy.chromaLabel} / ${copy.finalLabel}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={50}
+          onFocus={event => { if (event.currentTarget.matches(':focus-visible')) { position.stop(); setKeyboardActive(true); } }}
+          onBlur={() => setKeyboardActive(false)}
+          onKeyDown={event => {
+            const key = event.key;
+            if (!['ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(key)) return;
+            event.preventDefault();
+            position.stop();
+            setKeyboardActive(true);
+            position.set(key === 'Home' ? 0 : key === 'End' ? 100 : Math.max(0, Math.min(100, position.get() + (key === 'ArrowRight' || key === 'ArrowUp' ? 5 : -5))));
+          }}>
+          <span className="v2-comparison-handle" aria-hidden="true"><ChevronsLeftRight size={17} /></span>
+        </motion.div>
         <span className="v2-comparison-tag v2-comparison-tag-chroma">{copy.chromaLabel}</span>
         <span className="v2-comparison-tag v2-comparison-tag-final">{copy.finalLabel}</span>
         {!reducedMotion && <button type="button" className="v2-comparison-toggle" onClick={() => setPaused(value => !value)} aria-label={paused ? copy.play : copy.pause}>{paused ? <Play size={15} /> : <Pause size={15} />}</button>}
@@ -247,20 +300,22 @@ function ChromaComparison({ copy }: { copy: OdpCopy }) {
   );
 }
 
-export function HybridProduction({ copy, onCase, onPartOne }: { copy: V2Copy & OdpCopy & FeaturedCopy; onCase: () => void; onPartOne: () => void }) {
-  const [activeStage, setActiveStage] = useState(0);
+export function HybridProduction({ copy }: { copy: V2Copy & OdpCopy & FeaturedCopy }) {
   return (
     <section id="produccion" aria-labelledby="hybrid-title" className="v2-hybrid">
       <StudioReveal className="v2-hybrid-content">
-        <div>
+        <div className="v2-hybrid-overview">
           <p className="v2-kicker">{copy.caseLabel}</p>
           <span className="v2-hybrid-badge">{copy.hybridBadge}</span>
           <h2 id="hybrid-title">{copy.hybridTitle}</h2>
           <p className="v2-hybrid-lead">{copy.hybridText}</p>
-          <div className="v2-odp-partner">
+          <div className="v2-partner">
             <p>{copy.collaboration}</p>
-            <strong>OTRO DÍA PERDIDO<span>.</span></strong>
-            <p>{copy.currentWork}</p>
+            <div className="v2-partner-logos">
+              <img src="/eltrece-white.png" alt="eltrece" loading="lazy" />
+              <span aria-hidden="true" />
+              <img src="/otro-dia-perdido-white.png" alt="Otro Día Perdido" loading="lazy" />
+            </div>
           </div>
         </div>
         <div className="v2-case-panel">
@@ -268,37 +323,12 @@ export function HybridProduction({ copy, onCase, onPartOne }: { copy: V2Copy & O
           <div className="v2-case-caption">
             <h3>Cien Viejos</h3>
             <p>{copy.caseText}</p>
-            <div className="v2-case-actions">
-              <button type="button" className="v2-button v2-button-dark" onClick={onPartOne}>{copy.watchPartOne}<ArrowUpRight size={15} /></button>
-              <button type="button" className="v2-button v2-button-dark" onClick={onCase}>{copy.caseAction}<ArrowUpRight size={15} /></button>
-            </div>
           </div>
         </div>
-      </StudioReveal>
-      <StudioReveal className="v2-stage-grid">
-        {copy.stages.map(([title, detail], index) => {
-          const Icon = STAGE_ICONS[index];
-          const active = activeStage === index;
-          return (
-            <button key={title} type="button" className={`v2-stage v2-stage-${index} ${active ? 'is-active' : ''}`}
-              aria-expanded={active} aria-controls={`stage-detail-${index}`}
-              onPointerEnter={(event) => { if (event.pointerType === 'mouse') setActiveStage(index); }}
-              onFocus={() => setActiveStage(index)} onClick={() => setActiveStage(index)}>
-              <img src={STAGE_IMAGES[index]} loading="lazy" alt="" aria-hidden="true" />
-              <span className="v2-stage-shade" aria-hidden="true" />
-              <span className="v2-stage-index"><Icon size={22} strokeWidth={1.8} /></span>
-              <span className="v2-stage-copy">
-                <strong>{title}</strong>
-                <span id={`stage-detail-${index}`} hidden={!active}>{detail}</span>
-              </span>
-            </button>
-          );
-        })}
       </StudioReveal>
     </section>
   );
 }
-
 
 export function EgresanCase({ copy, onTrailer }: { copy: FeaturedCopy; onTrailer: () => void }) {
   return (

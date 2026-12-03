@@ -4,6 +4,7 @@ export const latestPortfolio = [
   ["xLoAJjKpkhc", "Ataque al consumidor"],
   ["BDK86ZlCVrE", "Zuffa Detalles", "UFC"],
   ["EU5wQl03_tI", "Banco Azteca", "Director Gustavo, prod. hibrida ia"],
+  ["ea4mMotZDv0", "Sé Dronar"],
   ["fRISQLrJ-5M", "Unión Ganadera", "Disney +"],
   ["T6Oy4ya40LM", "Cien Viejos 1 x Mario Pergolini", "Otro Dia Perdido - El Trece TV"],
   ["D-vevR9vp6w", "La Selva", "Director Gustavo, prod. ia"],
@@ -46,6 +47,7 @@ export const latestPortfolioRows = [
   ['Gbry0g5XvVQ'],                         // Cien Viejos 2
   ['aH5wEMmTs84', 'xLoAJjKpkhc', 'BDK86ZlCVrE'], // Egresan + Ataque al consumidor + Zuffa Detalles
   ['EU5wQl03_tI'],                         // Banco Azteca
+  ['ea4mMotZDv0'],                         // Sé Dronar
   ['fRISQLrJ-5M', 'D-vevR9vp6w'],          // Unión Ganadera + La Selva
   ['T6Oy4ya40LM'],                         // Cien Viejos 1
   ['SVVuUyF42pw', 'cTnWfKhAZp8'],          // Nos Belmo + Ricardo y Diego

@@ -1366,7 +1366,7 @@ const PortfolioVideoCard = React.memo(function PortfolioVideoCard({
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.55, delay: (position % 4) * 0.05 }}
       aria-label={`${galleryCopy.openVideo}: ${title}`}
-      className={`v2-card group relative block w-full touch-manipulation cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-zinc-950 outline-none transition-[border-color,transform] duration-500 hover:border-[#B6F916]/70 focus-visible:border-[#B6F916] focus-visible:ring-2 focus-visible:ring-[#B6F916]/60 sm:rounded-2xl ${
+      className={`v2-card group relative block w-full touch-manipulation cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-zinc-950 outline-none transition-[border-color,transform] duration-500 hover:border-studio-accent/70 focus-visible:border-studio-accent focus-visible:ring-2 focus-visible:ring-studio-accent/60 sm:rounded-2xl ${
         video.isShort ? 'aspect-[9/16]' : 'aspect-video'
       } ${isFeatured ? 'lg:col-span-2' : ''} ${['Gbry0g5XvVQ','T6Oy4ya40LM'].includes(video.id) ? 'v2-card-odp' : ''}`}
       onClick={(event) => {
@@ -1453,8 +1453,8 @@ const PortfolioVideoCard = React.memo(function PortfolioVideoCard({
       </div>
 
       <div className="v2-card-caption pointer-events-none absolute inset-x-0 bottom-0 z-20 p-3 sm:p-5 lg:p-6">
-        <div className="mb-2 flex items-center gap-2 text-[8px] font-black uppercase tracking-[0.2em] text-[#B6F916] drop-shadow-[0_2px_5px_rgba(0,0,0,1)] sm:text-[10px]">
-          <span className="h-px w-5 bg-[#B6F916] sm:w-7" />
+        <div className="mb-2 flex items-center gap-2 text-[8px] font-black uppercase tracking-[0.2em] text-studio-accent drop-shadow-[0_2px_5px_rgba(0,0,0,1)] sm:text-[10px]">
+          <span className="h-px w-5 bg-studio-accent sm:w-7" />
           {String(position + 1).padStart(2, '0')}
         </div>
         <h3
@@ -1560,19 +1560,19 @@ function VideoLandingPage({
             <span className="v2-logo" aria-hidden="true">C.</span>
             <span className="v2-brand-name">cacho<b>.ai</b></span>
           </a>
-          <a href="/" className="text-[10px] font-black uppercase tracking-[0.18em] text-white/60 hover:text-[#B6F916]">
+          <a href="/" className="text-[10px] font-black uppercase tracking-[0.18em] text-white/60 hover:text-studio-accent">
             Portfolio
           </a>
         </div>
       </header>
       <main className="mx-auto max-w-[1500px] px-5 pb-20 pt-10 sm:px-8 sm:pt-16">
         <nav aria-label="Breadcrumb" className="mb-8 text-[10px] font-black uppercase tracking-[0.18em] text-white/45">
-          <a href="/" className="hover:text-[#B6F916]">CACHO.Ai</a>
-          <span className="mx-2 text-[#B6F916]">/</span>
+          <a href="/" className="hover:text-studio-accent">CACHO.Ai</a>
+          <span className="mx-2 text-studio-accent">/</span>
           Portfolio audiovisual
         </nav>
         <article itemScope itemType="https://schema.org/VideoObject">
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#B6F916]">Pieza audiovisual · CACHO.Ai</p>
+          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-studio-accent">Pieza audiovisual · CACHO.Ai</p>
           <h1 itemProp="name" className="mt-4 max-w-4xl text-4xl font-black uppercase leading-[0.9] tracking-[-0.05em] sm:text-6xl lg:text-7xl">
             {title}
           </h1>
@@ -1594,13 +1594,13 @@ function VideoLandingPage({
             />
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-white/55">
-            {video.isSpecAd && <span className="rounded-full border border-[#B6F916]/60 px-3 py-1 font-bold uppercase tracking-[0.12em] text-[#B6F916]">Spec ad</span>}
+            {video.isSpecAd && <span className="rounded-full border border-studio-accent/60 px-3 py-1 font-bold uppercase tracking-[0.12em] text-studio-accent">Spec ad</span>}
             {video.isFan34Spec && <span>Spec ad para la agencia Fan#34</span>}
             {video.isFan34Work && <span>Trabajo para la agencia Fan#34</span>}
             {video.id === 'oomjGUHKFlY' && <span>{CREATIVE_HUB_CREDIT[currentLang]}</span>}
           </div>
         </article>
-        <a href="/" className="mt-12 inline-flex text-xs font-black uppercase tracking-[0.18em] text-[#B6F916] hover:text-white">
+        <a href="/" className="mt-12 inline-flex text-xs font-black uppercase tracking-[0.18em] text-studio-accent hover:text-white">
           ← Volver al portfolio
         </a>
       </main>
@@ -1837,7 +1837,7 @@ export default function App() {
   const faq = FAQ_COPY[currentLang] || FAQ_COPY.es!;
 
   return (
-    <div className="v2-site min-h-screen font-sans selection:bg-[#B6F916] selection:text-black relative">
+    <div className="v2-site min-h-screen font-sans selection:bg-studio-accent selection:text-black relative">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -1877,7 +1877,7 @@ export default function App() {
                   <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="absolute top-full end-0 mt-3 bg-zinc-900 border border-white/15 rounded-xl overflow-hidden shadow-xl min-w-[160px] z-50">
                     {LANGUAGES.map(lang => (
                       <button type="button" key={lang.code} onClick={() => handleLanguageChange(lang.code)}
-                        className={`w-full text-start px-4 py-2.5 text-sm hover:bg-white/10 transition-colors flex items-center gap-2 ${currentLang === lang.code ? 'text-[#B6F916]' : 'text-white'}`}>
+                        className={`w-full text-start px-4 py-2.5 text-sm hover:bg-white/10 transition-colors flex items-center gap-2 ${currentLang === lang.code ? 'text-studio-accent' : 'text-white'}`}>
                         <span>{lang.flag}</span>{lang.name}
                       </button>
                     ))}
@@ -1923,7 +1923,7 @@ export default function App() {
             {/* Portfolio Feed - Galería cinematográfica curada */}
             <section id="portfolio" className="v2-gallery relative z-10" aria-labelledby="portfolio-heading">
               <StudioReveal className="v2-gallery-header">
-                <h2 id="portfolio-heading">{studioCopy.portfolioTitle}<span className="text-[#B6F916]">.</span></h2>
+                <h2 id="portfolio-heading">{studioCopy.portfolioTitle}<span className="text-studio-accent">.</span></h2>
                 <p>{studioCopy.portfolioText}</p>
               </StudioReveal>
               <div className="v2-video-feed">
@@ -1971,7 +1971,7 @@ export default function App() {
                       {aboutManifesto.heroEyebrow}
                     </span>
                     <span className="hidden h-px flex-1 bg-black/25 sm:block" />
-                    <span className="h-2 w-2 shrink-0 rounded-full bg-[#B6F916]" />
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-studio-accent" />
                   </div>
 
                   <div className="min-w-0 py-10 sm:py-14">
@@ -1980,7 +1980,7 @@ export default function App() {
                     </h1>
                   </div>
 
-                  <p className="max-w-3xl border-s-2 border-[#B6F916] ps-4 text-sm font-bold leading-relaxed text-black/70 sm:ps-5 sm:text-lg">
+                  <p className="max-w-3xl border-s-2 border-studio-accent ps-4 text-sm font-bold leading-relaxed text-black/70 sm:ps-5 sm:text-lg">
                     {aboutManifesto.heroText}
                   </p>
                 </div>
@@ -1995,7 +1995,7 @@ export default function App() {
                     className="absolute inset-0 h-full w-full object-cover opacity-90"
                   />
                   <div className="absolute inset-4 border border-white/35 sm:inset-6" />
-                  <div className="absolute bottom-6 start-6 max-w-[calc(100%-3rem)] rounded-full v2-lime-surface px-4 py-2 text-[9px] font-black uppercase tracking-[0.13em] text-black sm:bottom-8 sm:start-8 sm:text-xs sm:tracking-[0.16em]">
+                  <div className="absolute bottom-6 start-6 max-w-[calc(100%-3rem)] rounded-full v2-accent-surface px-4 py-2 text-[9px] font-black uppercase tracking-[0.13em] text-black sm:bottom-8 sm:start-8 sm:text-xs sm:tracking-[0.16em]">
                     {aboutStory.storyEyebrow}
                   </div>
                   <span className="absolute end-7 top-6 text-4xl font-black tracking-tighter text-white/85 sm:end-9 sm:top-8 sm:text-7xl">01</span>
@@ -2009,7 +2009,7 @@ export default function App() {
                   key={stat.value}
                   className={`min-h-32 p-5 sm:min-h-40 sm:p-6 ${index % 2 !== 0 ? 'border-s border-white/15' : ''} ${index > 1 ? 'border-t border-white/15 lg:border-t-0' : ''} ${index > 0 ? 'lg:border-s lg:border-white/15' : ''}`}
                 >
-                  <p className="text-2xl font-black uppercase tracking-[-0.05em] text-[#B6F916] sm:text-4xl">{stat.value}</p>
+                  <p className="text-2xl font-black uppercase tracking-[-0.05em] text-studio-accent sm:text-4xl">{stat.value}</p>
                   <p className="mt-3 max-w-[13rem] text-[9px] font-black uppercase leading-relaxed tracking-[0.14em] text-white/55 sm:text-[11px]">
                     {stat.label}
                   </p>
@@ -2019,7 +2019,7 @@ export default function App() {
 
             <div className="mt-16 grid gap-8 border-t border-white/15 pt-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16 lg:pt-12">
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#B6F916] sm:text-xs">{aboutStory.storyEyebrow}</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-studio-accent sm:text-xs">{aboutStory.storyEyebrow}</p>
                 <h2 className="mt-5 text-3xl font-black uppercase leading-[0.9] tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl">
                   {aboutStory.storyTitle}
                 </h2>
@@ -2030,14 +2030,14 @@ export default function App() {
                   href="https://www.infobae.com/tendencias/2026/07/31/el-fenomeno-detras-de-cacho-el-influencer-creado-con-inteligencia-artificial-que-paso-de-un-hobby-a-trabajar-con-grandes-marcas/"
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-6 inline-flex w-fit items-center gap-2 text-[10px] font-black uppercase tracking-[0.16em] text-[#B6F916] hover:text-white sm:text-xs"
+                  className="mt-6 inline-flex w-fit items-center gap-2 text-[10px] font-black uppercase tracking-[0.16em] text-studio-accent hover:text-white sm:text-xs"
                 >
                   {aboutStory.source} <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
             </div>
 
-            <div className="mt-16 overflow-hidden rounded-[1.5rem] border border-black v2-lime-surface text-black sm:rounded-[2.75rem]">
+            <div className="mt-16 overflow-hidden rounded-[1.5rem] border border-black v2-accent-surface text-black sm:rounded-[2.75rem]">
               <div className="grid min-w-0 lg:grid-cols-[0.9fr_1.1fr]">
                 <div className="flex min-w-0 flex-col justify-between border-b border-black/25 p-6 sm:min-h-[470px] sm:p-10 lg:border-b-0 lg:border-e lg:p-12">
                   <div className="flex items-center gap-3">
@@ -2084,7 +2084,7 @@ export default function App() {
                 </div>
               </div>
               <div className="flex flex-col justify-center border-t border-white/15 p-6 sm:p-10 lg:border-s lg:border-t-0 lg:p-12">
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#B6F916] sm:text-xs">{aboutStory.craftEyebrow}</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-studio-accent sm:text-xs">{aboutStory.craftEyebrow}</p>
                 <h2 className="mt-5 text-3xl font-black uppercase leading-[0.9] tracking-[-0.05em] sm:text-5xl">{aboutStory.craftTitle}</h2>
                 <p className="mt-6 text-sm font-medium leading-relaxed text-white/60 sm:text-lg">{aboutStory.craftText}</p>
               </div>
@@ -2115,7 +2115,7 @@ export default function App() {
 
             <div className="mt-8 flex flex-col gap-6 border-y border-white/15 py-7 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#B6F916]">{siteCopy.press.eyebrow}</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-studio-accent">{siteCopy.press.eyebrow}</p>
                 <p className="mt-2 text-sm font-bold text-white/60 sm:text-base">{aboutCopy.recognition}</p>
               </div>
               <div className="flex items-center gap-6 sm:gap-9">
@@ -2139,7 +2139,7 @@ export default function App() {
         {/* FAQ semántico: contenido útil para usuarios y motores de respuesta */}
         <section id="preguntas-frecuentes" className="mx-auto mt-20 max-w-6xl sm:mt-28">
           <div className="border-t border-white/15 pt-8 sm:pt-10">
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#B6F916]">CACHO.Ai / GEO + AEO</p>
+            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-studio-accent">CACHO.Ai / GEO + AEO</p>
             <h2 className="mt-3 max-w-3xl text-3xl font-black uppercase leading-[0.94] tracking-[-0.045em] sm:text-5xl">
               {faq.title}
             </h2>
@@ -2148,7 +2148,7 @@ export default function App() {
               {faq.items.map((item) => (
                 <details key={item.question} className="group px-5 py-5 sm:px-7">
                   <summary className="cursor-pointer list-none pr-8 text-sm font-bold text-white marker:hidden sm:text-base">
-                    <span className="relative after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 after:text-xl after:font-normal after:text-[#B6F916] after:content-['+'] group-open:after:content-['−']">
+                    <span className="relative after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 after:text-xl after:font-normal after:text-studio-accent after:content-['+'] group-open:after:content-['−']">
                       {item.question}
                     </span>
                   </summary>

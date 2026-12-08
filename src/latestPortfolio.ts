@@ -7,6 +7,8 @@ export const latestPortfolio = [
   ["ea4mMotZDv0", "Sé Dronar"],
   ["fRISQLrJ-5M", "Unión Ganadera", "Disney +"],
   ["T6Oy4ya40LM", "Cien Viejos 1 x Mario Pergolini", "Otro Dia Perdido - El Trece TV"],
+  ["AIwKF2gjO4Q", "Bebés"],
+  ["0CFhnrWzFWw", "Hermanito"],
   ["D-vevR9vp6w", "La Selva", "Director Gustavo, prod. ia"],
   ["SVVuUyF42pw", "Nos Belmo", "Spec Ad para Fan#34"],
   ["2xLItyHnOmY", "Torneo de farmear traumas", "Cortometraje de Cacho"],
@@ -50,6 +52,7 @@ export const latestPortfolioRows = [
   ['ea4mMotZDv0'],                         // Sé Dronar
   ['fRISQLrJ-5M', 'D-vevR9vp6w'],          // Unión Ganadera + La Selva
   ['T6Oy4ya40LM'],                         // Cien Viejos 1
+  ['AIwKF2gjO4Q', '0CFhnrWzFWw'],          // Bebés + Hermanito
   ['SVVuUyF42pw', 'cTnWfKhAZp8'],          // Nos Belmo + Ricardo y Diego
   ['2xLItyHnOmY'],                         // Torneo de farmear traumas
   ['3CpBsTqDOgg', 'pkup7kWxHxg'],          // Día de la Madre + Snack good show

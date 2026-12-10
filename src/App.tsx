@@ -1026,6 +1026,12 @@ type PortfolioVideo = {
   isFan34Work?: boolean;
 };
 
+// Some uploads have a real SD thumbnail but no maximum-resolution thumbnail.
+function getPortfolioThumbnail(videoId: string) {
+  const resolution = videoId === 'pkup7kWxHxg' ? 'sddefault' : 'maxresdefault';
+  return `https://img.youtube.com/vi/${videoId}/${resolution}.jpg`;
+}
+
 const originalPortfolioVideos: PortfolioVideo[] = [
   {
     id: "oomjGUHKFlY", isShort: false,
@@ -1318,6 +1324,7 @@ const PortfolioVideoCard = React.memo(function PortfolioVideoCard({
   const previewRetried = useRef(false);
   const title = video.titles[currentLang] || video.titles.en || video.titles.es;
   const shouldRenderPreview = previewsEnabled && isNearViewport;
+  const fallbackPoster = `https://img.youtube.com/vi/${video.id}/hqdefault.jpg`;
 
   useEffect(() => {
     const card = cardRef.current;
@@ -1376,10 +1383,17 @@ const PortfolioVideoCard = React.memo(function PortfolioVideoCard({
     >
       <div className={`v2-card-media ${video.isShort ? 'v2-card-media-vertical' : ''}`}>
         <img
-          src={`https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`}
+          src={getPortfolioThumbnail(video.id)}
+          onLoad={(event) => {
+            const poster = event.currentTarget;
+            // YouTube may return a 120×90 placeholder with a successful response.
+            if (poster.naturalWidth <= 120 && poster.src !== fallbackPoster) {
+              poster.src = fallbackPoster;
+            }
+          }}
           onError={(event) => {
-            event.currentTarget.onerror = null;
-            event.currentTarget.src = `https://img.youtube.com/vi/${video.id}/hqdefault.jpg`;
+            const poster = event.currentTarget;
+            if (poster.src !== fallbackPoster) poster.src = fallbackPoster;
           }}
           alt={`${galleryCopy.thumbnail}: ${title}`}
           className={`v2-card-poster pointer-events-none absolute inset-0 z-10 h-full w-full object-cover transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.025] ${previewReady ? 'opacity-0' : 'opacity-100'}`}
@@ -1537,7 +1551,7 @@ function VideoLandingPage({
       name: title,
       description,
       url: canonicalUrl,
-      thumbnailUrl: `https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`,
+      thumbnailUrl: getPortfolioThumbnail(video.id),
       embedUrl: `https://www.youtube.com/embed/${video.id}`,
       contentUrl: `https://www.youtube.com/watch?v=${video.id}`,
       publisher: { '@id': 'https://cacho.ai/#organization' },

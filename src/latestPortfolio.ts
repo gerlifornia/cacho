@@ -9,6 +9,7 @@ export const latestPortfolio = [
   ["A_MrEsgYV4A", "Panteme", undefined, true],
   ["EU5wQl03_tI", "Banco Azteca", "Director Gustavo, prod. hibrida ia"],
   ["ea4mMotZDv0", "Sé Dronar"],
+  ["trcPEAiJnWw", "Purina Pro Plan"],
   ["fRISQLrJ-5M", "Unión Ganadera", "Disney +"],
   ["T6Oy4ya40LM", "Cien Viejos 1 x Mario Pergolini", "Otro Dia Perdido - El Trece TV"],
   ["AIwKF2gjO4Q", "Bebés"],
@@ -56,6 +57,7 @@ export const latestPortfolioRows = [
   ['GyqpyZgxKfc', 'fpIWrcnQWrg', 'A_MrEsgYV4A'], // Castell + Ciel + Panteme (verticales)
   ['EU5wQl03_tI'],                         // Banco Azteca
   ['ea4mMotZDv0'],                         // Sé Dronar
+  ['trcPEAiJnWw'],                         // Purina Pro Plan
   ['fRISQLrJ-5M', 'D-vevR9vp6w'],          // Unión Ganadera + La Selva
   ['T6Oy4ya40LM'],                         // Cien Viejos 1
   ['AIwKF2gjO4Q', '0CFhnrWzFWw'],          // Bebés + Hermanito

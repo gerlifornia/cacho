@@ -1,8 +1,12 @@
 export const latestPortfolio = [
   ["Gbry0g5XvVQ", "Cien Viejos 2 x Mario Pergolini", "Otro Dia Perdido - El Trece TV"],
   ["aH5wEMmTs84", "Trailer \"Egresan\" para El Trece TV", "Otro Dia Perdido - El Trece TV"],
+  ["96eLg4t7CFI", "Mercedes Corta – Final"],
   ["xLoAJjKpkhc", "Ataque al consumidor"],
   ["BDK86ZlCVrE", "Zuffa Detalles", "UFC"],
+  ["GyqpyZgxKfc", "Castell", undefined, true],
+  ["fpIWrcnQWrg", "Ciel", undefined, true],
+  ["A_MrEsgYV4A", "Panteme", undefined, true],
   ["EU5wQl03_tI", "Banco Azteca", "Director Gustavo, prod. hibrida ia"],
   ["ea4mMotZDv0", "Sé Dronar"],
   ["fRISQLrJ-5M", "Unión Ganadera", "Disney +"],
@@ -40,14 +44,16 @@ export const latestPortfolio = [
   ["QH36fKFHoRw", "Chinfield", "video institucional"],
   ["pkup7kWxHxg", "Snack good show", "Spec Ad para Fan#34"],
   ["W4DM487Lf2g", "Mi Club", "Discoteca"],
-] as const satisfies readonly (readonly [id: string, title: string, credit?: string])[];
+] as const satisfies readonly (readonly [id: string, title: string, credit?: string, isShort?: boolean])[];
 
 type LatestVideoId = (typeof latestPortfolio)[number][0];
 
 // A single entry takes the full row. Two or three entries share it.
 export const latestPortfolioRows = [
   ['Gbry0g5XvVQ'],                         // Cien Viejos 2
-  ['aH5wEMmTs84', 'xLoAJjKpkhc', 'BDK86ZlCVrE'], // Egresan + Ataque al consumidor + Zuffa Detalles
+  ['aH5wEMmTs84'],                         // Egresan
+  ['96eLg4t7CFI', 'xLoAJjKpkhc', 'BDK86ZlCVrE'], // Mercedes Corta + Ataque al consumidor + Zuffa Detalles
+  ['GyqpyZgxKfc', 'fpIWrcnQWrg', 'A_MrEsgYV4A'], // Castell + Ciel + Panteme (verticales)
   ['EU5wQl03_tI'],                         // Banco Azteca
   ['ea4mMotZDv0'],                         // Sé Dronar
   ['fRISQLrJ-5M', 'D-vevR9vp6w'],          // Unión Ganadera + La Selva

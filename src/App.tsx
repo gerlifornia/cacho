@@ -1171,9 +1171,9 @@ const originalPortfolioVideos: PortfolioVideo[] = [
   }
 ];
 
-const latestPortfolioVideos: PortfolioVideo[] = latestPortfolio.map(([id, title, credit]) => ({
+const latestPortfolioVideos: PortfolioVideo[] = latestPortfolio.map(([id, title, credit, isShort]) => ({
   id,
-  isShort: false,
+  isShort: isShort ?? false,
   titles: localizedTitle(title),
   descKey: "generated_ai",
   credit,

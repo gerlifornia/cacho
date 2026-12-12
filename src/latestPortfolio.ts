@@ -7,6 +7,7 @@ export const latestPortfolio = [
   ["GyqpyZgxKfc", "Castell", undefined, true],
   ["fpIWrcnQWrg", "Ciel", undefined, true],
   ["A_MrEsgYV4A", "Panteme", undefined, true],
+  ["Pj0CjNxA3oQ", "Resumen 2026"],
   ["3eNPMrRxuP8", "Familia Unión"],
   ["QYncYsByA_s", "Falcon Demo 2"],
   ["rJ_fLd4DNmI", "Livotek"],
@@ -58,7 +59,8 @@ export const latestPortfolioRows = [
   ['aH5wEMmTs84'],                         // Egresan
   ['96eLg4t7CFI', 'xLoAJjKpkhc', 'BDK86ZlCVrE'], // Mercedes Corta + Ataque al consumidor + Zuffa Detalles
   ['GyqpyZgxKfc', 'fpIWrcnQWrg', 'A_MrEsgYV4A'], // Castell + Ciel + Panteme (verticales)
-  ['3eNPMrRxuP8', 'QYncYsByA_s', 'rJ_fLd4DNmI'], // Familia Unión + Falcon Demo 2 + Livotek
+  ['Pj0CjNxA3oQ', '3eNPMrRxuP8'],             // Resumen 2026 + Familia Unión
+  ['QYncYsByA_s', 'rJ_fLd4DNmI'],          // Falcon Demo 2 + Livotek
   ['EU5wQl03_tI'],                         // Banco Azteca
   ['ea4mMotZDv0'],                         // Sé Dronar
   ['trcPEAiJnWw'],                         // Purina Pro Plan
